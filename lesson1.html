@@ -1,70 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leçon 1 — Le Cyclamen | Marta Vakhtina</title>
+<title>Leçon 1 — Le secret du Cyclamen | Marta Vakhtina</title>
 <style>
-    .flower { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); width: 34px; height: 28px; transition: opacity 1.2s ease; }
-  .petal-l, .petal-r { position: absolute; bottom: 0; width: 15px; height: 26px; background: linear-gradient(to top, #9e3b58, #e6829e); border-radius: 50% 50% 10% 50%; }
-  .petal-l { left: 2px; transform: rotate(-22deg); }
-  .petal-r { right: 2px; transform: scaleX(-1) rotate(-22deg); }
-  .spring-coil { position: absolute; bottom: 66px; left: 32%; width: 54px; height: 54px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0, transparent 4px, #8f6756 4px, #8f6756 6.5px); opacity: 0; transform: scale(0.2) rotate(0deg); transition: all 2.2s ease-in-out; }
-
   body { background: #efe4cf; color: #3b2f28; font-family: Georgia, serif; display: flex; justify-content: center; padding: 20px; margin: 0; }
-  .card { max-width: 780px; width: 100%; background: #faf4e8; border: 2px solid #c9a368; border-radius: 16px; padding: 26px; box-shadow: 0 12px 35px rgba(59,47,40,0.15); text-align: center; }
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .back { text-decoration: none; color: #9c7234; font-weight: bold; background: #fffdf8; padding: 6px 14px; border-radius: 20px; border: 1px solid #c9a368; }
-  h1 { font-size: 1.85rem; margin: 8px 0 6px; }
-  .sub { font-style: italic; color: #68564b; margin-bottom: 18px; }
+  .card { max-width: 760px; width: 100%; background: #faf4e8; border: 2px solid #c9a368; border-radius: 16px; padding: 24px; box-shadow: 0 12px 35px rgba(59,47,40,0.15); text-align: center; }
+  .top { text-align: left; margin-bottom: 10px; }
+  .back { text-decoration: none; color: #9c7234; font-weight: bold; background: #fffdf8; padding: 6px 14px; border-radius: 20px; border: 1px solid #c9a368; font-size: 0.95rem; }
+  h1 { font-size: 1.8rem; margin: 10px 0 4px; }
+  .sub { font-style: italic; color: #68564b; margin-bottom: 18px; font-size: 1rem; }
   #toggle { display: none; }
-  .scene { position: relative; height: 290px; max-width: 540px; margin: 0 auto; background: linear-gradient(180deg, #fffdf9 0%, #f4ead5 75%, #6b4b3a 75.5%, #4a3125 100%); border: 1px solid #c9a368; border-radius: 14px; overflow: hidden; }
-  .tuber { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); width: 64px; height: 44px; background: radial-gradient(circle at 40% 35%, #9e6d50, #473023); border-radius: 50%; box-shadow: 0 0 18px rgba(243,198,119,0.5); }
-  .leaf-l, .leaf-r { position: absolute; bottom: 72px; width: 68px; height: 44px; background: linear-gradient(135deg, #62856a, #35523d); border-radius: 50% 50% 10% 50%; }
-  .leaf-l { left: 34%; transform: rotate(-25deg); }
-  .leaf-r { right: 34%; transform: scaleX(-1) rotate(-25deg); }
-  .stem-box { position: absolute; bottom: 74px; left: 46%; width: 22px; height: 155px; transform-origin: bottom center; transition: all 2.2s ease-in-out; }
-  .stem { width: 4px; height: 100%; background: #8f6756; margin: 0 auto; border-radius: 4px; transition: all 2.2s ease-in-out; }
-  .flower { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 34px; transition: opacity 1.2s ease; }
-  .seed { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; background: #d6a45c; border: 2px solid #5c4033; border-radius: 50%; opacity: 0; transition: opacity 1.5s ease 0.6s; }
-  .spring-coil { position: absolute; bottom: 68px; left: 36%; width: 46px; height: 46px; border: 4px dashed #8f6756; border-radius: 50%; opacity: 0; transform: scale(0.2) rotate(0deg); transition: all 2.2s ease-in-out; }
-  #toggle:checked ~ .scene .stem-box { height: 28px; transform: translateX(-48px) rotate(-75deg); }
-  #toggle:checked ~ .scene .flower { opacity: 0; }
-  #toggle:checked ~ .scene .seed { opacity: 1; transform: translate(-22px, 16px); }
-  #toggle:checked ~ .scene .spring-coil { opacity: 1; transform: scale(1) rotate(540deg); }
-  .magic-label { display: inline-block; margin-top: 18px; background: linear-gradient(135deg, #c69853, #a67838); color: #fffdf8; padding: 12px 26px; border-radius: 25px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(166,120,56,0.35); user-select: none; }
-  .story { margin-top: 18px; line-height: 1.65; font-size: 1.04rem; }
-  .sign { margin-top: 16px; font-style: italic; color: #68564b; font-size: 0.95rem; }
+  .scene { position: relative; height: 290px; max-width: 520px; margin: 0 auto; background: linear-gradient(180deg, #fffdf9 0%, #f4ead5 75%, #6b4b3a 75.5%, #4a3125 100%); border: 1px solid #c9a368; border-radius: 14px; overflow: hidden; }
+  .tuber { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 66px; height: 46px; background: radial-gradient(circle at 40% 35%, #9e6d50, #473023); border-radius: 50%; box-shadow: 0 0 20px rgba(243,198,119,0.55); }
+  .leaf-l, .leaf-r { position: absolute; bottom: 72px; width: 70px; height: 44px; background: linear-gradient(135deg, #62856a, #35523d); border-radius: 50% 50% 10% 50%; }
+  .leaf-l { left: 32%; transform: rotate(-25deg); }
+  .leaf-r { right: 32%; transform: scaleX(-1) rotate(-25deg); }
+  .stem-box { position: absolute; bottom: 74px; left: 48%; width: 16px; height: 155px; transform-origin: bottom center; transition: all 2s ease-in-out; }
+  .stem { width: 4px; height: 100%; background: #8f6756; margin: 0 auto; border-radius: 4px; }
+  .cyclamen-head { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 38px; height: 30px; transition: opacity 1s ease; }
+  .petal-1, .petal-2, .petal-3 { position: absolute; bottom: 0; width: 14px; height: 28px; background: linear-gradient(to top, #9e3b58, #eba1b7); border-radius: 50% 50% 15% 50%; }
+  .petal-1 { left: 2px; transform: rotate(-24deg); }
+  .petal-2 { left: 12px; height: 31px; transform: rotate(2deg); }
+  .petal-3 { right: 2px; transform: scaleX(-1) rotate(-24deg); }
+  .spiral { position: absolute; bottom: 68px; left: 31%; width: 58px; height: 58px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0, transparent 4px, #7a5443 4px, #7a5443 6.5px); opacity: 0; transform: scale(0.1) rotate(0deg); transition: all 2.2s ease-in-out; }
+  .seed-pod { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: #e3b464; border: 2px solid #5c4033; border-radius: 50%; }
+  #toggle:checked ~ .scene .stem-box { height: 22px; transform: translateX(-56px) rotate(-80deg); opacity: 0; }
+  #toggle:checked ~ .scene .cyclamen-head { opacity: 0; }
+  #toggle:checked ~ .scene .spiral { opacity: 1; transform: scale(1) rotate(720deg); }
+  .magic-btn { display: inline-block; margin-top: 18px; background: linear-gradient(135deg, #c69853, #a67838); color: #fffdf8; padding: 12px 26px; border-radius: 25px; font-size: 1.08rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(166,120,56,0.35); user-select: none; }
+  .story { margin-top: 18px; line-height: 1.65; font-size: 1.02rem; }
+  .sign { margin-top: 16px; font-style: italic; color: #68564b; font-size: 0.92rem; }
 </style>
 </head>
 <body>
 <div class="card">
   <div class="top">
-    <a href="index.html" class="back">← Retour au cours / Назад</a>
+    <a href="index.html" class="back">← Retour au cours</a>
   </div>
-  <h1>Le Cyclamen et son ressort magique</h1>
-  <p class="sub">Цикламен и его волшебная пружинка • Нажми на золотую кнопку ниже!</p>
+  <h1>Le secret du Cyclamen</h1>
+  <p class="sub">Appuie sur le bouton doré pour enrouler le ressort magique !</p>
 
   <input type="checkbox" id="toggle">
   <div class="scene">
     <div class="tuber"></div>
     <div class="leaf-l"></div>
     <div class="leaf-r"></div>
-    <div class="spring-coil"></div>
-          <div class="flower">
-        <div class="petal-l"></div>
-        <div class="petal-r"></div>
-          </div>
-    
+    <div class="spiral"><div class="seed-pod"></div></div>
+    <div class="stem-box">
+      <div class="cyclamen-head">
+        <div class="petal-1"></div>
+        <div class="petal-2"></div>
+        <div class="petal-3"></div>
+      </div>
+      <div class="stem"></div>
+    </div>
+  </div>
 
-  <label for="toggle" class="magic-label">🌀 Enrouler / Скрутить пружинку!</label>
+  <label for="toggle" class="magic-btn">🌀 Enrouler le ressort !</label>
 
   <p class="story">
-    « Après avoir fleuri, le cyclamen enroule sa tige comme un petit ressort pour déposer ses graines bien au chaud dans la terre. »<br>
-    <em>«Отцветая, цикламен закручивает свой стебелёк в пружинку, чтобы бережно спрятать семена в тёплую землю.»</em>
+    « Après avoir fleuri, le cyclamen enroule sa tige comme un petit ressort pour déposer ses graines bien au chaud dans la terre. »
   </p>
-  <div class="sign">Marta Vakhtina • L’Ingénierie Secrète des Fleurs</div>
+  <div class="sign">L’Ingénierie Secrète des Fleurs • Marta Vakhtina</div>
 </div>
 </body>
 </html>
