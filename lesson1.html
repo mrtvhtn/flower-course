@@ -341,6 +341,72 @@ html
         <g transform="translate(238,75) rotate(12)">
           <path d="M0,0 C-14,-18 -20,-42 -8,-52 C-2,-35 0,-18 0,0 Z" fill="url(#petalGrad)"/>
 
-Используйте код с осторожностью.
+1. La fleur s’épanouit au soleil...
 
-Скопировать код в буфер обмена.
+Fleur ouverte
+Graines au chaud dans la terre
+
+🌀 Enrouler le ressort !
+↺ Recommencer
+
+« Sous la terre, le tubercule garde l’énergie comme une petite batterie. Après avoir fleuri, le cyclamen enroule sa tige comme un ressort pour déposer ses graines bien au chaud dans la terre ! »
+Marta Vakhtina • L’Ingénierie Secrète des Fleurs
+
+let currentLang = 'fr';
+let animId = null;
+const texts = {
+fr: {
+back: "← Retour au cours",
+badge: "Leçon 1 • L’Ingénierie Secrète des Fleurs",
+title: "Batteries souterraines et ressorts-coffres",
+subtitle: "Expérience : Active le ressort secret du Cyclamen !",
+leftHint: "Fleur ouverte",
+rightHint: "Graines au chaud dans la terre",
+play: "🌀 Enrouler le ressort !",
+reset: "↺ Recommencer",
+story: "« Sous la terre, le tubercule garde l’énergie comme une petite batterie. Après avoir fleuri, le cyclamen enroule sa tige comme un ressort pour déposer ses graines bien au chaud dans la terre ! »",
+footer: "Marta Vakhtina • L’Ingénierie Secrète des Fleurs",
+stages: [
+"1. La fleur s’épanouit doucement au soleil...",
+"2. Les pétales s’envolent, la tige commence à s’enrouler...",
+"3. Comme un petit ressort-coffre, elle tourne en spirale...",
+"4. Les graines sont déposées bien au chaud dans la terre !"
+]
+},
+en: {
+back: "← Back to course",
+badge: "Lesson 1 • The Secret Engineering of Flowers",
+title: "Underground Batteries and Spring Vaults",
+subtitle: "Experiment: Activate the Cyclamen's secret spring!",
+leftHint: "Blooming flower",
+rightHint: "Seeds safe in the warm soil",
+play: "🌀 Coil the spring!",
+reset: "↺ Restart",
+story: "“Underground, the tuber stores energy like a tiny battery. After blooming, the cyclamen coils its stem like a spring to tuck its seeds safely into the warm earth!”",
+footer: "Marta Vakhtina • The Secret Engineering of Flowers",
+stages: [
+"1. The flower blooms gently in the sunlight...",
+"2. Petals drift away and the stem begins to curl...",
+"3. Like a tiny spring vault, it twists into a spiral...",
+"4. The seeds are tucked safely into the warm soil!"
+]
+},
+ru: {
+back: "← Назад к курсу",
+badge: "Урок 1 • Тайная инженерия цветов",
+title: "Подземные батарейки и пружинки-сейфы",
+subtitle: "Эксперимент: Запусти секретную пружинку Цикламена!",
+leftHint: "Цветок расцвёл",
+rightHint: "Семена в тёплой земле",
+play: "🌀 Скрутить пружинку!",
+reset: "↺ Начать сначала",
+story: "« Под землёй клубень хранит энергию, словно маленькая батарейка. А отцветая, цикламен закручивает свой стебелёк в упругую пружинку, чтобы бережно спрятать семена в тёплую землю! »",
+footer: "Марта Вахтина • Тайная инженерия цветов",
+stages: [
+"1. Нежный цветок раскрывается навстречу солнцу...",
+"2. Лепестки улетают, и стебелёк начинает скручиваться...",
+"3. Словно маленькая пружинка, он сворачивается в спираль...",
+"4. Семена бережно уложены спать в тёплую землю!"
+]
+}
+};
