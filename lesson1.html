@@ -1,133 +1,346 @@
+html
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leçon 1 — Batteries souterraines et ressorts-coffres</title>
-<style>
-  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(180deg, #fdf6f9 0%, #eef7f1 100%); color: #2c3e50; margin: 0; padding: 20px; }
-  .container { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 12px 35px rgba(0,0,0,0.08); }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-  .back-btn { text-decoration: none; color: #5b6e7a; font-weight: 600; background: #f0f4f8; padding: 8px 16px; border-radius: 20px; }
-  .lang-btns button { border: none; background: #f0f4f8; padding: 8px 14px; border-radius: 16px; cursor: pointer; font-weight: 700; margin-left: 4px; }
-  .lang-btns button.active { background: #d63384; color: #fff; }
-  h1 { color: #b8296d; font-size: 1.8rem; margin-bottom: 10px; }
-  .story { font-size: 1.12rem; line-height: 1.65; background: #fff8fb; padding: 18px; border-radius: 16px; border-left: 5px solid #d63384; }
-  .lab-box { margin-top: 24px; background: #f4fbf7; border-radius: 20px; padding: 20px; text-align: center; border: 2px dashed #88c9a1; }
-  svg { max-width: 100%; height: 270px; }
-  .action-btn { background: linear-gradient(135deg, #d63384, #e85d9e); color: white; border: none; padding: 14px 26px; font-size: 1.05rem; font-weight: 700; border-radius: 30px; cursor: pointer; box-shadow: 0 6px 18px rgba(214,51,132,0.3); transition: transform 0.2s; margin: 6px; }
-  .action-btn:hover { transform: scale(1.04); }
-  .happy-msg { margin-top: 14px; font-size: 1.15rem; font-weight: 700; color: #198754; min-height: 30px; }
-  @keyframes bounceFlower { 0%, 100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-14px) rotate(-4deg); } 60% { transform: translateY(-7px) rotate(4deg); } }
-  .celebrate { animation: bounceFlower 0.9s ease infinite; transform-origin: 200px 210px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leçon 1 — Batteries souterraines et ressorts-coffres | Marta Vakhtina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #f7f0e2;
+      --parchment-dark: #ede1ca;
+      --ink: #3b2f28;
+      --ink-soft: #68564b;
+      --gold: #b88c4a;
+      --gold-light: #d9b679;
+      --cyclamen-pink: #d66886;
+      --cyclamen-deep: #9e3b58;
+      --leaf-green: #4b6b53;
+      --leaf-dark: #2f4a37;
+      --soil: #5c4033;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at center, #f9f3e8 0%, #e5d5b7 100%);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .book-page {
+      max-width: 840px;
+      width: 100%;
+      background: var(--parchment);
+      border: 1px solid var(--gold-light);
+      box-shadow:
+        0 20px 50px rgba(59, 47, 40, 0.16),
+        inset 0 0 60px rgba(184, 140, 74, 0.14);
+      border-radius: 16px;
+      padding: 30px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-page::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 140, 74, 0.35);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 253, 248, 0.75);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(184, 140, 74, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--gold);
+      color: #fffdf8;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--parchment-dark);
+      padding: 4px;
+      border-radius: 20px;
+      border: 1px solid rgba(184, 140, 74, 0.3);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 14px;
+      border-radius: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #fffdf9;
+      box-shadow: 0 2px 8px rgba(184, 140, 74, 0.35);
+    }
+
+    .episode-badge {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 600;
+      text-align: center;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .subtitle-exp {
+      text-align: center;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .stage-container {
+      background: linear-gradient(180deg, #fcf8f0 0%, #f2e7d3 76%, #6d4c3d 76.5%, #4a3126 100%);
+      border: 1px solid rgba(184, 140, 74, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+      box-shadow: inset 0 4px 18px rgba(59, 47, 40, 0.08);
+    }
+
+    svg#cyclamenCanvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+      overflow: visible;
+    }
+
+    .caption-wrap {
+      text-align: center;
+      margin-top: -14px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .stage-caption {
+      text-align: center;
+      font-size: 0.98rem;
+      color: #fdf8f0;
+      background: rgba(59, 40, 31, 0.78);
+      padding: 6px 16px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .controls-box {
+      margin-top: 22px;
+      background: rgba(255, 252, 245, 0.75);
+      border: 1px solid rgba(184, 140, 74, 0.35);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--cyclamen-pink), var(--gold), var(--soil));
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fffdf9;
+      border: 3px solid var(--gold);
+      box-shadow: 0 2px 8px rgba(59, 47, 40, 0.3);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .magic-btn {
+      background: linear-gradient(135deg, #c69853, #a67838);
+      color: #fffdf8;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 25px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(166, 120, 56, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .magic-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(166, 120, 56, 0.45);
+    }
+
+    .magic-btn.secondary {
+      background: var(--parchment-dark);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      box-shadow: none;
+    }
+
+    .story-card {
+      margin-top: 20px;
+      line-height: 1.7;
+      font-size: 1.03rem;
+      color: var(--ink);
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .footer-sign {
+      margin-top: 22px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      border-top: 1px solid rgba(184, 140, 74, 0.25);
+      padding-top: 14px;
+    }
+
+    @keyframes petalSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .sway {
+      transform-origin: 200px 235px;
+      animation: petalSway 4.5s ease-in-out infinite;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
+
+<div class="book-page">
   <div class="top-bar">
-    <a href="index.html" class="back-btn" id="backTxt">← Retour au cours</a>
-    <div class="lang-btns">
-      <button onclick="setLang('fr')" id="btn-fr" class="active">FR</button>
-      <button onclick="setLang('en')" id="btn-en">EN</button>
-      <button onclick="setLang('ru')" id="btn-ru">RU</button>
+    <a href="index.html" class="back-link" id="backLink">← Retour au cours</a>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btnFr" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btnRu" onclick="setLang('ru')">RU</button>
     </div>
   </div>
 
-  <h1 id="title">Leçon 1 : Batteries souterraines et ressorts-coffres</h1>
-  <div class="story" id="story"></div>
+  <div class="episode-badge" id="badgeText">Leçon 1 • L’Ingénierie Secrète des Fleurs</div>
+  <h1 id="titleText">Batteries souterraines et ressorts-coffres</h1>
+  <div class="subtitle-exp" id="subtitleText">Expérience : Active le ressort secret du Cyclamen !</div>
 
-  <div class="lab-box">
-    <h3 id="labTitle">Expérience : Active le ressort secret du Cyclamen !</h3>
-    <svg viewBox="0 0 400 260" id="scene">
-      <!-- Земля и подземная батарейка-клубень -->
-      <rect x="0" y="205" width="400" height="55" fill="#7c5234" rx="8"/>
-      <ellipse cx="140" cy="232" rx="34" ry="18" fill="#59361e"/>
-      <text x="140" y="236" fill="#ffd966" font-size="11" text-anchor="middle" font-weight="bold">🔋</text>
-      <!-- Стебель / Пружина -->
-      <path id="stem" d="M 140 214 Q 140 120 200 85" stroke="#2d8a4e" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <!-- Цветок с живым личиком -->
-      <g id="flowerGroup">
-        <path d="M 200 85 C 175 45, 160 65, 192 92 Z" fill="#ff66a3"/>
-        <path d="M 200 85 C 225 45, 240 65, 208 92 Z" fill="#ff4d94"/>
-        <path d="M 200 85 C 185 35, 215 35, 200 85 Z" fill="#ff85b8"/>
-        <circle cx="200" cy="94" r="16" fill="#ffe6f0" stroke="#d63384" stroke-width="2"/>
-        <!-- Глазки и улыбка -->
-        <circle cx="194" cy="91" r="2.5" fill="#2c3e50"/>
-        <circle cx="206" cy="91" r="2.5" fill="#2c3e50"/>
-        <path id="mouth" d="M 195 98 Q 200 102 205 98" stroke="#d63384" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <div class="stage-container">
+    <svg id="cyclamenCanvas" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="tuberGrad" cx="45%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#9e6d50"/>
+          <stop offset="100%" stop-color="#473023"/>
+        </radialGradient>
+        <linearGradient id="petalGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#9e3b58"/>
+          <stop offset="55%" stop-color="#d66886"/>
+          <stop offset="100%" stop-color="#f5b8c8"/>
+        </linearGradient>
+        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#62856a"/>
+          <stop offset="100%" stop-color="#35523d"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Подземные корешки и клубень-"батарейка" -->
+      <g stroke="#6b4d3b" stroke-width="1.5" fill="none" opacity="0.8">
+        <path d="M185,268 Q170,285 162,298" />
+        <path d="M200,272 Q198,290 192,304" />
+        <path d="M215,268 Q228,286 238,298" />
       </g>
-      <!-- Семечко -->
-      <circle id="seed" cx="200" cy="94" r="5" fill="#f59f00" opacity="0"/>
-    </svg>
-    <div>
-      <button class="action-btn" onclick="activateSpring()" id="springBtn">🌀 Enrouler le ressort !</button>
-      <button class="action-btn" style="background:#6c757d;" onclick="resetSpring()" id="resetBtn">↺ Recommencer</button>
-    </div>
-    <div class="happy-msg" id="msg"></div>
-  </div>
-</div>
+      <ellipse cx="200" cy="252" rx="30" ry="22" fill="url(#tuberGrad)" stroke="#3d281f" stroke-width="1.2"/>
+      <!-- Свечение энергии внутри клубня -->
+      <ellipse id="tuberGlow" cx="200" cy="252" rx="16" ry="10" fill="#f3c677" opacity="0.35" />
 
-<script>
-const data = {
-  fr: {
-    back: "← Retour au cours",
-    title: "Leçon 1 : Batteries souterraines et ressorts-coffres",
-    story: "Dans les montagnes, les fleurs comme le <b>Cyclamen</b> et le <b>Crocus</b> cachent sous la terre une véritable batterie remplie d'énergie ! Après la floraison, le cyclamen fait un tour de magie d'ingénieur : il enroule sa tige comme un ressort de montre pour déposer délicatement ses graines bien au chaud dans la terre.",
-    labTitle: "Expérience : Aide le Cyclamen à planter ses graines !",
-    springBtn: "🌀 Enrouler le ressort !",
-    resetBtn: "↺ Recommencer",
-    done: "Youpi ! Le Cyclamen saute de joie : ses graines sont bien protégées sous la terre !"
-  },
-  en: {
-    back: "← Back to course",
-    title: "Lesson 1: Underground Batteries & Spring Safes",
-    story: "High in the mountains, flowers like the <b>Cyclamen</b> and <b>Crocus</b> hide an energy-packed battery underground! After blooming, the cyclamen performs an engineering trick: it coils its stem like a watch spring to gently tuck its seeds safely into the warm soil.",
-    labTitle: "Experiment: Help the Cyclamen plant its seeds!",
-    springBtn: "🌀 Coil the spring!",
-    resetBtn: "↺ Reset",
-    done: "Yay! The Cyclamen jumps for joy: its seeds are safely tucked in the soil!"
-  },
-  ru: {
-    back: "← Назад к курсу",
-    title: "Урок 1: Подземные батарейки и пружины-сейфы",
-    story: "В горах цветы — такие как <b>Цикламен</b> и <b>Крокус</b> — прячут под землёй настоящую батарейку, полную сил! А после цветения цикламен показывает инженерный фокус: он скручивает свой стебель в тугую часовую пружинку, чтобы бережно опустить семена прямо в тёплую землю.",
-    labTitle: "Опыт: Помоги цикламену уложить семена в землю!",
-    springBtn: "🌀 Скрутить пружинку!",
-    resetBtn: "↺ Сначала",
-    done: "Ура! Цикламен прыгает от счастья: его зёрнышки надёжно спрятаны в тёплой земле!"
-  }
-};
-let cur = 'fr';
-function setLang(l) {
-  cur = l;
-  document.querySelectorAll('.lang-btns button').forEach(b => b.classList.remove('active'));
-  document.getElementById('btn-'+l).classList.add('active');
-  document.getElementById('backTxt').innerText = data[l].back;
-  document.getElementById('title').innerText = data[l].title;
-  document.getElementById('story').innerHTML = data[l].story;
-  document.getElementById('labTitle').innerText = data[l].labTitle;
-  document.getElementById('springBtn').innerText = data[l].springBtn;
-  document.getElementById('resetBtn').innerText = data[l].resetBtn;
-  if(document.getElementById('msg').innerText) document.getElementById('msg').innerText = data[l].done;
-}
-function activateSpring() {
-  document.getElementById('stem').setAttribute('d', 'M 140 214 C 155 170, 195 170, 175 190 C 160 205, 215 185, 225 205');
-  const seed = document.getElementById('seed');
-  seed.setAttribute('opacity', '1');
-  seed.setAttribute('cx', '230');
-  seed.setAttribute('cy', '212');
-  document.getElementById('mouth').setAttribute('d', 'M 192 96 Q 200 107 208 96');
-  document.getElementById('flowerGroup').classList.add('celebrate');
-  document.getElementById('msg').innerText = data[cur].done;
-}
-function resetSpring() {
-  document.getElementById('stem').setAttribute('d', 'M 140 214 Q 140 120 200 85');
-  document.getElementById('seed').setAttribute('opacity', '0');
-  document.getElementById('mouth').setAttribute('d', 'M 195 98 Q 200 102 205 98');
-  document.getElementById('flowerGroup').classList.remove('celebrate');
-  document.getElementById('msg').innerText = '';
-}
-setLang('fr');
-</script>
-</body>
-</html>
+      <!-- Листья цикламена -->
+      <path d="M195,235 C155,220 115,195 128,168 C138,148 168,158 175,172 C182,158 205,165 198,195 Z" fill="url(#leafGrad)" stroke="#2f4a37" stroke-width="1.2"/>
+      <path d="M205,235 C245,220 288,192 274,165 C262,145 234,158 226,172 C218,158 196,166 204,195 Z" fill="url(#leafGrad)" stroke="#2f4a37" stroke-width="1.2"/>
+
+      <!-- Второй цветущий стебель справа -->
+      <g class="sway">
+        <path d="M204,235 C215,180 245,120 238,75" fill="none" stroke="#8c6d5e" stroke-width="2.6" stroke-linecap="round"/>
+        <g transform="translate(238,75) rotate(12)">
+          <path d="M0,0 C-14,-18 -20,-42 -8,-52 C-2,-35 0,-18 0,0 Z" fill="url(#petalGrad)"/>
+
+Используйте код с осторожностью.
+
+Скопировать код в буфер обмена.
