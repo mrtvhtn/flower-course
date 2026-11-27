@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leçon 1 — Le Cyclamen | Marta Vakhtina</title>
 <style>
+    .flower { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); width: 34px; height: 28px; transition: opacity 1.2s ease; }
+  .petal-l, .petal-r { position: absolute; bottom: 0; width: 15px; height: 26px; background: linear-gradient(to top, #9e3b58, #e6829e); border-radius: 50% 50% 10% 50%; }
+  .petal-l { left: 2px; transform: rotate(-22deg); }
+  .petal-r { right: 2px; transform: scaleX(-1) rotate(-22deg); }
+  .spring-coil { position: absolute; bottom: 66px; left: 32%; width: 54px; height: 54px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0, transparent 4px, #8f6756 4px, #8f6756 6.5px); opacity: 0; transform: scale(0.2) rotate(0deg); transition: all 2.2s ease-in-out; }
+
   body { background: #efe4cf; color: #3b2f28; font-family: Georgia, serif; display: flex; justify-content: center; padding: 20px; margin: 0; }
   .card { max-width: 780px; width: 100%; background: #faf4e8; border: 2px solid #c9a368; border-radius: 16px; padding: 26px; box-shadow: 0 12px 35px rgba(59,47,40,0.15); text-align: center; }
   .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -46,12 +52,11 @@
     <div class="leaf-l"></div>
     <div class="leaf-r"></div>
     <div class="spring-coil"></div>
-    <div class="stem-box">
-      <div class="flower">🌺</div>
-      <div class="seed"></div>
-      <div class="stem"></div>
-    </div>
-  </div>
+          <div class="flower">
+        <div class="petal-l"></div>
+        <div class="petal-r"></div>
+          </div>
+    
 
   <label for="toggle" class="magic-label">🌀 Enrouler / Скрутить пружинку!</label>
 
