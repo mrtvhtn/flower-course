@@ -1,170 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L’Ingénierie Secrète des Fleurs | Marta Vakhtina</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Secret Flora • L’Ingénierie Secrète des Fleurs • Marta Vakhtina</title>
 <style>
-  body { background: #efe4cf; color: #3b2f28; font-family: Georgia, serif; margin: 0; padding: 20px; }
-  .book { max-width: 860px; margin: 0 auto; background: #faf4e8; border: 2px solid #c9a368; border-radius: 18px; padding: 30px 26px; box-shadow: 0 14px 40px rgba(59,47,40,0.16); }
-  .badge { text-align: center; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.85rem; color: #9c7234; font-weight: bold; }
-  h1 { text-align: center; font-size: 2.1rem; margin: 8px 0 6px; color: #3b2f28; }
-  .intro { text-align: center; font-style: italic; color: #68564b; max-width: 620px; margin: 0 auto 26px; line-height: 1.6; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .lesson { background: #fffdf8; border: 1px solid #d9be93; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-  .lesson.open { border: 2px solid #b88c4a; background: linear-gradient(180deg, #fffdf9, #f7eedc); box-shadow: 0 6px 18px rgba(184,140,74,0.18); }
-  .num { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #9c7234; font-weight: bold; }
-  h2 { font-size: 1.15rem; margin: 6px 0 8px; line-height: 1.35; }
-  .heroes { font-size: 0.92rem; color: #5c4a3f; line-height: 1.5; margin-bottom: 14px; }
-  .btn { display: inline-block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #c69853, #a67838); color: #fffdf8; padding: 10px 16px; border-radius: 20px; font-weight: bold; font-size: 0.95rem; }
-  .soon { display: inline-block; text-align: center; background: #ede1ca; color: #7a6658; padding: 8px 14px; border-radius: 20px; font-size: 0.88rem; font-style: italic; }
-  .footer { text-align: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid #dfd0b4; font-style: italic; color: #68564b; font-size: 0.95rem; }
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 56px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(168,124,45,.3);padding-bottom:12px;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(168,124,45,.1);border:1px solid #a87c2d;color:#6e4f16;padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer;font-family:Georgia,serif;text-decoration:none;display:inline-block}
+.pill.on{background:#a87c2d;color:#fff;font-weight:bold}.crest{text-align:center;color:#9c7225;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+h1{text-align:center;color:#2c2216;font-weight:normal;font-size:28px;margin:4px 0 8px}.lead{text-align:center;max-width:660px;margin:0 auto 20px;color:#5c4b36;font-size:15px;line-height:1.65;font-style:italic}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 22px}@media(max-width:600px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tab{text-align:center;padding:10px 6px;border-radius:14px;border:1px solid rgba(168,124,45,.4);background:rgba(255,255,255,.65);color:#6e4f16;font-size:13px;cursor:pointer}
+.tab.act{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;font-weight:bold;box-shadow:0 4px 12px rgba(156,114,37,.25)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(255,253,249,.92);border:1px solid rgba(168,124,45,.35);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(44,34,22,.05)}
+.card.live{border:2px solid #b58932;background:#fffdf8}.ep{font-size:11px;color:#9c7225;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:5px}
+.ctitle{font-size:17.5px;color:#2c2216;margin:0 0 8px;font-weight:bold}.cdesc{font-size:13.5px;color:#5c4b36;line-height:1.55;margin-bottom:12px}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.box{background:rgba(255,253,249,.94);border:1px solid rgba(168,124,45,.4);border-radius:18px;padding:18px;margin-bottom:14px}
+.vframe{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1.5px solid #b58932;margin:12px 0;background:#1a140d}
+.vframe iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
-<div class="book">
-  <div class="badge">Programme interactif • 15 Épisodes</div>
-  <h1>L’Ingénierie Secrète des Fleurs</h1>
-  <p class="intro">Créé pour tous les enfants curieux du monde. Découvre comment chaque plante cache les secrets d’un véritable inventeur vivant.</p>
-
-  <div class="grid">
-    <div class="lesson open">
-      <div>
-        <div class="num">Épisode 1 • Disponible</div>
-        <h2>1. Le secret du Cyclamen (Ressorts et batteries souterraines)</h2>
-        <p class="heroes"><strong>Héros :</strong> Cyclamen, Crocus, Perce-neige (Galanthus), Scille, Muscari, Tulipe.</p>
-      </div>
-      <a href="lesson1.html" class="btn">🌸 Ouvrir l’expérience interactive</a>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 2</div>
-        <h2>2. Les alchimistes des rochers</h2>
-        <p class="heroes"><strong>Héros :</strong> Saxifrage, Androsace, Drave, Aubriète, Œillet (Dianthus), Gypsophile.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 3</div>
-        <h2>3. Citernes d’eau et armures de cire</h2>
-        <p class="heroes"><strong>Héros :</strong> Joubarbe (Sempervivum), Orpin (Sedum), Lewisia, Euphorbe.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 4</div>
-        <h2>4. Scaphandres des hautes montagnes</h2>
-        <p class="heroes"><strong>Héros :</strong> Edelweiss, Pied-de-chat (Antennaria), Immortelle, Armoise, Santoline.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 5</div>
-        <h2>5. La chimie secrète du bleu céleste</h2>
-        <p class="heroes"><strong>Héros :</strong> Globulaire, Gentiane, Myosotis, Campanule, Véronique, Pervenche.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 6</div>
-        <h2>6. Filles du vent et pétales trompeurs</h2>
-        <p class="heroes"><strong>Héros :</strong> Anémone, Pulsatille, Adonis, Renoncule, Hellébore, Populage.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 7</div>
-        <h2>7. Capsules d’huiles essentielles et boucliers parfumés</h2>
-        <p class="heroes"><strong>Héros :</strong> Thym, Lavande, Origan, Cataire (Nepeta), Germandrée, Millepertuis.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 8</div>
-        <h2>8. L’orchidée cachée et les pièges à bourdons</h2>
-        <p class="heroes"><strong>Héros :</strong> Sabot de Vénus (Cypripedium), Linaire, Cymbalaire, Cœur-de-Marie, Violette.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 9</div>
-        <h2>9. Antennes solaires et bouquets miniatures</h2>
-        <p class="heroes"><strong>Héros :</strong> Tanaisie, Aster, Achillée, Marguerite, Matricaire, Bleuet, Chrysanthème.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 10</div>
-        <h2>10. Les tapis qui retiennent les montagnes</h2>
-        <p class="heroes"><strong>Héros :</strong> Phlox, Heuchère, Armérie, Bergénie, Hosta, Potentille, Dryade.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 11</div>
-        <h2>11. Maîtres du printemps et des forêts ombragées</h2>
-        <p class="heroes"><strong>Héros :</strong> Primevère (Primula), Muguet (Convallaria), Soldanelle, Liatris, Lychnis.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 12</div>
-        <h2>12. Baromètres vivants et fleurs de nuit</h2>
-        <p class="heroes"><strong>Héros :</strong> Pavot (Papaver), Onagre (Oenothera), Géranium, Allium, Iris.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 13</div>
-        <h2>13. Fougères anciennes : l’ingénierie des spores</h2>
-        <p class="heroes"><strong>Héros :</strong> Scolopendre (Phyllitis), Cétérach — la vie avant l’invention des fleurs.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 14</div>
-        <h2>14. Arbres nains et architecture en miniature</h2>
-        <p class="heroes"><strong>Héros :</strong> Daphné, Rhododendron, Épine-vinette, Cotonéaster, Saule nain, Bruyère.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-
-    <div class="lesson">
-      <div>
-        <div class="num">Épisode 15</div>
-        <h2>15. Formes rares et énigmes de la nature</h2>
-        <p class="heroes"><strong>Héros :</strong> Hacquetia, Dorine (Chrysosplenium), Hutchinsia — la synthèse de la nature.</p>
-      </div>
-      <span class="soon">Bientôt disponible</span>
-    </div>
-  </div>
-
-  <div class="footer">L’Ingénierie Secrète des Fleurs • Marta Vakhtina</div>
-</div>
-</body>
-</html>
+<div class="wrap" id="app"></div>
+<script>
+var LANG='fr',TAB=0;
+var UI={
+  fr:{top:'SECRETFLORA.ART • MARTA VAKHTINA',crest:'Programme Interactif • Botanique & Art • 15 Épisodes',h1:'L’Ingénierie Secrète des Fleurs',lead:'Créé pour tous les enfants curieux du monde. Découvre comment chaque plante cache les secrets d’un véritable inventeur vivant.',tabs:['1. Programme (15)','2. Musique de la Flore','3. Vidéo-Laboratoire','4. À propos'],open:'🌸 Ouvrir l’expérience interactive',soon:'Bientôt disponible',mHead:'Œuvres Musicales • Marta Vakhtina',mSub:'Compositions originales inspirées par la vie secrète des plantes et des fleurs.',mBtn:'🎵 Écouter (Apple Music / Yandex / Amazon) →',vHead:'Laboratoire Vidéo • @ingénierie-fleur',vSub:'Découvrez notre film poétique « Le secret du Cyclamen » et la chaîne officielle du projet.',vBtn:'🎬 Ouvrir la chaîne YouTube @ingénierie-fleur →',aboutH:'Manifeste Artistique et Pédagogique • Paris & Monaco',aboutP:'« L’Ingénierie Secrète des Fleurs » est un projet interdisciplinaire conçu par la compositrice et pédagogue Marta Vakhtina, réunissant la botanique scientifique, l’émerveillement poétique et la musique originale pour initier les jeunes générations à la beauté intelligente du vivant.'},
+  ru:{top:'SECRETFLORA.ART • МАРТА ВАХТИНА',crest:'Интерактивная программа • Ботаника и Искусство • 15 эпизодов',h1:'Тайная инженерия цветов и флоры',lead:'Создано для любознательных детей и взрослых всего мира. Открой, как каждое растение хранит секреты живого изобретателя.',tabs:['1. Программа (15)','2. Музыка природы','3. Видео-лаборатория','4. О проекте'],open:'🌸 Открыть живой опыт',soon:'Скоро откроется',mHead:'Музыкальные сочинения • Марта Вахтина',mSub:'Авторские композиции, вдохновлённые тайной жизнью цветов, папоротников и деревьев.',mBtn:'🎵 Слушать (Apple Music / Яндекс / Amazon) →',vHead:'Видео-лаборатория • @ingénierie-fleur',vSub:'Посмотрите наш короткометражный фильм «Тайна Цикламена» и официальный канал проекта.',vBtn:'🎬 Открыть YouTube-канал @ingénierie-fleur →',aboutH:'Художественно-просветительский проект • Париж и Монако',aboutP:'«Тайная инженерия цветов» — междисциплинарный проект композитора и педагога Марты Вахтиной, объединяющий научную ботанику, поэтическое восприятие природы и авторскую музыку.'},
+  en:{top:'SECRETFLORA.ART • MARTA VAKHTINA',crest:'Interactive Program • Botany & Art • 15 Episodes',h1:'The Secret Engineering of Flowers',lead:'Created for curious children around the world. Discover how every plant hides the secrets of a living inventor.',tabs:['1. Program (15)','2. Music of Flora','3. Video Lab','4. About'],open:'🌸 Open interactive experience',soon:'Coming soon',mHead:'Musical Compositions • Marta Vakhtina',mSub:'Original music inspired by the secret life of flowers, ferns and ancient trees.',mBtn:'🎵 Listen (Apple Music / Yandex / Amazon) →',vHead:'Video Laboratory • @ingénierie-fleur',vSub:'Watch our poetic film "The Secret of Cyclamen" on our official YouTube channel.',vBtn:'🎬 Open YouTube Channel @ingénierie-fleur →',aboutH:'Artistic & Educational Project • Paris & Monaco',aboutP:'"The Secret Engineering of Flowers" is an interdisciplinary project created by composer and educator Marta Vakhtina, uniting botanical science, poetic wonder and original music.'},
+  it:{top:'SECRETFLORA.ART • MARTA VAKHTINA',crest:'Programma Interattivo • Botanica e Arte • 15 Episodi',h1:'L’Ingegneria Segreta dei Fiori',lead:'Creato per tutti i bambini curiosi del mondo. Scopri come ogni pianta nasconde i segreti di un vero inventore vivente.',tabs:['1. Programma (15)','2. Musica della Flora','3. Laboratorio Video','4. Il Progetto'],open:'🌸 Apri l’esperienza interattiva',soon:'Prossimamente',mHead:'Composizioni Musicali • Marta Vakhtina',mSub:'Musiche originali ispirate alla vita segreta dei fiori e delle piante.',mBtn:'🎵 Ascolta (Apple Music / Yandex / Amazon) →',vHead:'Laboratorio Video • @ingénierie-fleur',vSub:'Guarda il nostro cortometraggio «Il segreto del Ciclamino» sul canale ufficiale.',vBtn:'🎬 Apri il canale YouTube @ingénierie-fleur →',aboutH:'Progetto Artistico ed Educativo • Parigi e Monaco',aboutP:'«L’Ingegneria Segreta dei Fiori» è un progetto interdisciplinare ideato da Marta Vakhtina che unisce scienza botanica, meraviglia poetica e musica d’autore.'},
+  he:{top:'SECRETFLORA.ART • מרתה וכטינה',crest:'תוכנית אינטראקטיבית • בוטניקה ואמנות • 15 פרקים',h1:'ההנדסה הסודית של הפרחים',lead:'נוצר עבור ילדים סקרנים מכל העולם. גלו כיצד כל צמח מסתיר סודות של ממציא חי.',tabs:['1. תוכנית (15)','2. מוזיקה של הטבע','3. מעבדת וידאו','4. אודות'],open:'🌸 פתח חוויה אינטראקטיבית',soon:'בקרוב',mHead:'יצירות מוזיקליות • מרתה וכטינה',mSub:'מוזיקה מקורית בהשראת החיים הסודיים של הפרחים והצמחים.',mBtn:'🎵 האזינו (Apple Music / Yandex / Amazon) ←',vHead:'מעבדת וידאו • @ingénierie-fleur',vSub:'צפו בסרטון «סוד הרקפת» בערוץ הרשמי של הפרויקט.',vBtn:'🎬 פתח ערוץ YouTube @ingénierie-fleur ←',aboutH:'פרויקט אמנותי וחינוכי • פריז ומונקו',aboutP:'״ההנדסה הסודית של הפרחים״ הוא פרויקט בין-תחומי מאת המלחינה והמחנכת מרתה וכטינה, המשלב מדע בוטני, פליאה פואטית ומוזיקה מקורית.'}
+};
