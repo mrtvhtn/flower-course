@@ -65,3 +65,48 @@ var MUSHROOMS=[
 {n:9,ru:'9. Трутовик — Архитектор и разведчик деревьев',fr:'9. Le Polypore — Architecte des arbres',en:'9. Bracket Fungus — Tree Architect'},
 {n:10,ru:'10. Кордицепс — Невидимый дирижёр природы',fr:'10. Le Cordyceps — Le chef d’orchestre invisible',en:'10. Cordyceps — Nature’s Invisible Conductor'}
 ];
+var AUDIO_SERIES=[
+{n:1,ru:'1. Эдельвейс — Зимний пуховик в горах',fr:'1. L’Edelweiss — La doudoune d’hiver des montagnes',en:'1. Edelweiss — Winter Down Jacket in the Mountains'},
+{n:2,ru:'2. Недотрога — Лесной артиллерист',fr:'2. L’Impatiente — L’artilleur de la forêt',en:'2. Touch-Me-Not — The Forest Artilleryman'},
+{n:3,ru:'3. Кувшинка Виктория — Цветок с собственным камином',fr:'3. Victoria regia — La fleur avec sa propre cheminée',en:'3. Victoria Water Lily — Flower with Its Own Fireplace'},
+{n:4,ru:'4. Цветок и лист Лотоса — Секрет безупречной чистоты',fr:'4. Le Lotus — Le secret d’une pureté parfaite',en:'4. The Lotus — Secret of Spotless Purity'},
+{n:5,ru:'5. Мимоза стыдливая — Цветок, который умеет прятаться',fr:'5. Le Mimosa pudique — La fleur qui sait se cacher',en:'5. Sensitive Mimosa — The Flower That Hides'},
+{n:6,ru:'6. Подсолнух — Живой компас, идущий за солнцем',fr:'6. Le Tournesol — La boussole vivante qui suit le soleil',en:'6. Sunflower — Living Compass Following the Sun'},
+{n:7,live:true,ru:'7. Одуванчик — Парашют с невидимым воздушным крылом',fr:'7. Le Pissenlit — Le parachute à l’aile invisible',en:'7. Dandelion — Parachute with an Invisible Air Wing'},
+{n:8,ru:'8. Ночная красавица — Цветок, просыпающийся на закате',fr:'8. La Belle-de-Nuit — La fleur qui s’éveille au coucher du soleil',en:'8. Four O’Clock Flower — Waking at Sunset'},
+{n:9,ru:'9. Подснежник — Цветок с собственной тёплой печкой',fr:'9. Le Perce-neige — La fleur avec son propre poêle chaud',en:'9. Snowdrop — Flower with Its Own Warm Stove'},
+{n:10,ru:'10. Орхидея-зеркало — Цветок, который притворяется пчелой',fr:'10. L’Ophrys miroir — La fleur qui se déguise en abeille',en:'10. Mirror Orchid — The Flower Pretending to Be a Bee'}
+];
+function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
+function render(){var app=document.getElementById('app'),U=UI[LANG];app.textContent='';document.body.dir=(LANG==='he'?'rtl':'ltr');
+var top=el('div','top');var brand=el('span','',U.top,'font-size:11.5px;color:#9c7225;letter-spacing:1.2px;font-weight:bold;cursor:pointer');brand.onclick=function(){SPLASH=true;render();};top.appendChild(brand);var sw=el('div','','','display:flex;gap:5px;flex-wrap:wrap');[['fr','FR'],['ru','RU'],['en','EN'],['it','IT'],['he','HE']].forEach(function(x){var b=el('button','pill'+(LANG===x[0]?' on':''),x[1]);b.onclick=function(){LANG=x[0];render();};sw.appendChild(b);});top.appendChild(sw);app.appendChild(top);
+if(SPLASH){
+var sp=el('div','splash');sp.appendChild(el('div','crest',U.crest));sp.appendChild(el('h1','',U.h1));sp.appendChild(el('p','lead',U.lead));
+var fb=el('button','fl-btn','🌸');fb.title=U.tap;fb.onclick=function(){SPLASH=false;render();};sp.appendChild(fb);
+sp.appendChild(el('div','','✨ '+U.tap,'color:#9c7225;font-size:13.5px;font-weight:bold;margin-top:12px'));app.appendChild(sp);return;
+}
+app.appendChild(el('div','crest',U.crest));app.appendChild(el('h1','',U.h1));app.appendChild(el('p','lead',U.lead));
+var tabs=el('div','tabs');U.tabs.forEach(function(t,i){var tb=el('div','tab'+(TAB===i?' act':''),t);tb.onclick=function(){TAB=i;render();};tabs.appendChild(tb);});app.appendChild(tabs);
+if(TAB===0||TAB===1){
+var list=(TAB===0?FLOWERS:MUSHROOMS),gr=el('div','grid');
+list.forEach(function(ep){
+var cd=el('div','card'+(ep.url?' live':'')),tp=el('div');
+tp.appendChild(el('div','ep',(TAB===0?'🌸 Урок ':'🍄 Урок ')+ep.n));
+tp.appendChild(el('div','ctitle',ep[LANG]||ep.ru));
+if(ep.h)tp.appendChild(el('div','cdesc',ep.h));
+cd.appendChild(tp);
+if(ep.url){var a=el('a','btn',U.open);a.href=ep.url;cd.appendChild(a);}
+else{cd.appendChild(el('span','pill',U.soon,'text-align:center;opacity:.7;cursor:default'));}
+gr.appendChild(cd);
+});app.appendChild(gr);
+}else if(TAB===2){
+var bx=el('div','box');bx.appendChild(el('h2','',U.mHead,'color:#2c2216;font-weight:normal;margin-top:0'));bx.appendChild(el('p','',U.mSub,'color:#5c4b36;font-size:14.5px;line-height:1.6'));
+var gr=el('div','grid');gr.style.marginTop='12px';
+AUDIO_SERIES.forEach(function(item){var cd=el('div','card'+(item.live?' live':'')),tp=el('div');tp.appendChild(el('div','ep','Аудиовыпуск • № '+item.n));tp.appendChild(el('div','ctitle',item[LANG]||item.ru));cd.appendChild(tp);if(item.live){var a=el('a','btn',U.mBtn);a.href=M_URL;a.target='_blank';cd.appendChild(a);}else{cd.appendChild(el('span','pill',U.soon,'text-align:center;opacity:.7;cursor:default'));}gr.appendChild(cd);});
+bx.appendChild(gr);app.appendChild(bx);
+}else if(TAB===3){
+var bx=el('div','box');bx.appendChild(el('h2','',U.vHead,'color:#2c2216;font-weight:normal;margin-top:0'));bx.appendChild(el('p','',U.vSub,'color:#5c4b36;font-size:14.5px;line-height:1.6'));
+var it=el('div','card live','');it.style.marginTop='12px';it.appendChild(el('div','ctitle','L’Ingénierie Secrète des Fleurs • @ingénierie-fleur'));var a=el('a','btn',U.vBtn);a.href=YT_URL;a.target='_blank';it.appendChild(a);bx.appendChild(it);app.appendChild(bx);
+}else{
+var bx=el('div','box');bx.appendChild(el('h2','',U.aboutH,'color:#2c2216;font-weight:normal;margin-top:0'));bx.appendChild(el('p','',U.aboutP,'color:#2c2216;font-size:15.5px;line-height:1.7'));bx.appendChild(el('div','','© Marta Vakhtina • L’Ingénierie Secrète des Fleurs • 2026','margin-top:16px;font-size:12.5px;color:#9c7225'));app.appendChild(bx);
+}}render();
