@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sempervivum • Водяные цистерны и спираль Фибоначчи</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:14px;text-align:center}
+.box{max-width:740px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:5px 11px;border-radius:18px;font-size:12px;text-decoration:none;cursor:pointer}
+.pill.on{background:#a87c2d;color:#fff;font-weight:bold}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 15px;border-radius:20px;font-weight:bold;font-size:12.5px;cursor:pointer;margin:4px}
+svg{width:100%;max-width:560px;height:auto;border-radius:14px;background:#faf4e6;border:1.5px solid rgba(168,124,45,.35);margin:8px 0}
+.st{font-size:14.5px;color:#5c4b36;font-weight:bold;min-height:24px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var L='fr',ST=0;
+var T={
+  fr:{back:'← Retour',ep:'🌸 Épisode 4 • Géométrie & Réserves',h:'Sempervivum • Citernes et Spirale de Fibonacci',btns:['1. Pluie rare (Citernes)','2. Armure de cire','3. Spirale de Fibonacci (137.5°)','4. Microclimat familial'],s:['Les feuilles épaisses stockent l’eau de pluie comme des citernes','Une couche de cire naturelle bloque l’évaporation sous le soleil','Chaque feuille tourne à 137.5° : aucune ombre sur les voisines !','La colonie serrée garde la fraîcheur et l’humidité sur la pierre']},
+  ru:{back:'← Назад',ep:'🌸 Урок 4 • Геометрия и запасы воды',h:'Sempervivum • Водяные цистерны Молодила',btns:['1. Наполнение цистерн','2. Восковая броня','3. Спираль Фибоначчи (137,5°)','4. Семейный микроклимат'],s:['Толстые сочные листья накапливают дождевую воду как герметичные цистерны','Плотный слой природного воска не даёт воде испаряться на жаре','Угол поворота 137,5° — ни один лист не перекрывает солнце другому!','Плотный ковёр розеток сохраняет прохладу и влагу над раскалённым камнем']},
+  en:{back:'← Back',ep:'🌸 Lesson 4 • Geometry & Water Reserves',h:'Sempervivum • Cisterns & Fibonacci Spiral',btns:['1. Filling Water Cisterns','2. Natural Wax Armor','3. Fibonacci Spiral (137.5°)','4. Colony Microclimate'],s:['Thick succulent leaves store rare rainwater like sealed cisterns','A natural wax cuticle blocks evaporation under blazing sun','Each leaf turns by 137.5° so no leaf shades its neighbor!','A tight colony carpet traps cool moisture over hot rock']},
+  it:{back:'← Indietro',ep:'🌸 Lezione 4 • Geometria e Riserve',h:'Sempervivum • Cisterne e Spirale di Fibonacci',btns:['1. Riempimento cisterne','2. Armatura di cera','3. Spirale di Fibonacci (137,5°)','4. Microclima della colonia'],s:['Le foglie carnose immagazzinano l’acqua piovana come cisterne','Uno strato di cera naturale blocca l’evaporazione al sole','Ogni foglia ruota di 137,5° senza fare ombra alle vicine!','Il tappeto compatto mantiene fresco e umido il microclima']},
+  he:{back:'חזרה ←',ep:'🌸 שיעור 4 • גיאומטריה ומאגרי מים',h:'Sempervivum • מיכלי מים וספירלת פיבונאצ׳י',btns:['1. מילוי מיכלי המים','2. שריון שעווה','3. ספירלת פיבונאצ׳י (137.5°)','4. מיקרו-אקלים משפחתי'],s:['העלים הבשרניים אוגרים מי גשמים כמו מיכלים אטומים','שכבת שעווה טבעית מונעת התאדות בשמש הקופחת','כל עלה מסתובב ב-137.5° כדי לא להסתיר את השמש לשכניו!','מרבד הצמחים הצפוף שומר על קרירות ולחות מעל הסלע']}
+};
+function R(){
+  var U=T[L],app=document.getElementById('app');app.dir=(L==='he'?'rtl':'ltr');
+  var leaves='';
+  for(var i=18;i>=0;i--){
+    var ang=i*137.5,r=18+i*4.6,len=28+i*1.8;
+    var fill=ST===0?'#38bdf8':(ST===1?'#a7f3d0':'#4ade80');
+    var stroke=ST===1?'#facc15':'#166534';
+    leaves+='<g transform="translate(240,145) rotate('+ang+')"><ellipse cx="0" cy="-'+r+'" rx="'+(10+i*0.35)+'" ry="'+len*0.45+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(ST===1?2.5:1.5)+'"/></g>';
+  }
+  var extra='';
+  if(ST===0)extra='<circle cx="200" cy="40" r="5" fill="#0284c7"/><circle cx="240" cy="30" r="5" fill="#0284c7"/><circle cx="280" cy="45" r="5" fill="#0284c7"/>';
+  if(ST===2)extra='<circle cx="240" cy="145" r="95" fill="none" stroke="#b58932" stroke-width="2" stroke-dasharray="6 4"/><text x="240" y="262" text-anchor="middle" fill="#9c7225" font-size="13" font-weight="bold">φ = 137.5° (Fibonacci)</text>';
+  if(ST===3)extra='<g transform="translate(105,175) scale(0.45)">'+leaves+'</g><g transform="translate(375,175) scale(0.45)">'+leaves+'</g><ellipse cx="240" cy="235" rx="185" ry="22" fill="#38bdf8" opacity="0.22"/>';
+  app.innerHTML='<div class="top"><a class="pill" href="index.html">'+U.back+'</a><div>'+['fr','ru','en','it','he'].map(function(c){return '<button class="pill'+(L===c?' on':'')+'" onclick="L=\''+c+'\';R()">'+c.toUpperCase()+'</button>';}).join('')+'</div></div>'+
+  '<div style="font-size:11.5px;color:#9c7225;letter-spacing:1.4px;text-transform:uppercase">'+U.ep+'</div>'+
+  '<h2 style="margin:4px 0;font-weight:normal">'+U.h+'</h2>'+
+  '<svg viewBox="0 0 480 275">'+leaves+extra+'</svg>'+
+  '<div class="st">'+U.s[ST]+'</div>'+
+  '<div>'+U.btns.map(function(b,i){return '<button class="btn" style="'+(ST===i?'outline:2.5px solid #2c2216':'opacity:.85')+'" onclick="ST='+i+';R()">'+b+'</button>';}).join('')+'</div>';
+}
+R();
+</script>
+</body>
+</html>
