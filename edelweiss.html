@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Leontopodium • Космический скафандр Эдельвейса</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:14px;text-align:center}
+.box{max-width:740px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:5px 11px;border-radius:18px;font-size:12px;text-decoration:none;cursor:pointer}
+.pill.on{background:#a87c2d;color:#fff;font-weight:bold}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 15px;border-radius:20px;font-weight:bold;font-size:12.5px;cursor:pointer;margin:4px}
+svg{width:100%;max-width:560px;height:auto;border-radius:14px;background:#1e293b;border:1.5px solid #b58932;margin:8px 0}
+.st{font-size:14.5px;color:#5c4b36;font-weight:bold;min-height:24px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var L='fr',ST=0;
+var T={
+  fr:{back:'← Retour',ep:'🌸 Épisode 5 • Optique & Haute Montagne',h:'Leontopodium • Scaphandre Spatial',btns:['1. Soleil alpin (UV)','2. Feutre de poils creux','3. Absorption UV → Chaleur','4. Étoile protectrice'],s:['En haute montagne, les rayons UV dangereux frappent les rochers','Sous microscope : un feutre dense de poils creux recouvre les feuilles','Les poils piègent les UV et les transforment en chaleur douce !','L’étoile blanche protège les minuscules fleurs dorées au centre']},
+  ru:{back:'← Назад',ep:'🌸 Урок 5 • Оптика высокогорья',h:'Leontopodium • Космический скафандр Эдельвейса',btns:['1. Горное солнце (УФ)','2. Войлок из полых волосков','3. Поглощение УФ → Тепло','4. Защитная звезда'],s:['На большой высоте опасные фиолетовые УФ-лучи обжигают скалы','Под микроскопом: лепестки покрыты войлоком из полых волосков','Волоски задерживают УФ-лучи и превращают их в безопасное тепло!','Белая звезда укрывает крошечные золотые цветки в самом центре']},
+  en:{back:'← Back',ep:'🌸 Lesson 5 • High-Altitude Optics',h:'Leontopodium • Edelweiss Space Suit',btns:['1. Alpine UV Sun','2. Hollow Hair Felt','3. UV Trap → Warmth','4. Protective Star'],s:['At high altitude, intense purple UV rays strike the bare rocks','Under microscope: a dense felt of hollow hairs covers the bracts','Hollow hairs trap harmful UV waves and turn them into gentle heat!','The white star shields tiny golden florets in the very center']},
+  it:{back:'← Indietro',ep:'🌸 Lezione 5 • Ottica d’Alta Quota',h:'Leontopodium • Tuta Spaziale della Stella Alpina',btns:['1. Sole alpino (UV)','2. Feltro di peli cavi','3. Assorbimento UV → Calore','4. Stella protettiva'],s:['In alta montagna i raggi UV pericolosi colpiscono le rocce','Al microscopio: un feltro di peli cavi ricopre le brattee','I peli intrappolano i raggi UV trasformandoli in calore dolce!','La stella bianca protegge i minuscoli fiori dorati al centro']},
+  he:{back:'חזרה ←',ep:'🌸 שיעור 5 • אופטיקה של הרים גבוהים',h:'Leontopodium • חליפת החלל של האדלווייס',btns:['1. שמש אלפינית (UV)','2. לבד של שערות חלולות','3. בליעת UV ← חום','4. כוכב מגן'],s:['בהרים הגבוהים קרני UV מסוכנות פוגעות בסלעים','תחת מיקרוסקופ: שכבת שערות חלולות מכסה את העלים','השערות כולאות את קרינת ה-UV והופכות אותה לחום נעים!','הכוכב הלבן מגן על הפרחים הזהובים הזעירים שבמרכז']}
+};
+function R(){
+  var U=T[L],app=document.getElementById('app');app.dir=(L==='he'?'rtl':'ltr');
+  var uvRays=[90,150,210,270,330,390].map(function(x){
+    var endY=ST>=2?155:235;
+    return '<line x1="'+x+'" y1="25" x2="'+x+'" y2="'+endY+'" stroke="#a855f7" stroke-width="3" stroke-dasharray="6 4"/>'+(ST>=2?'<circle cx="'+x+'" cy="155" r="7" fill="#fbbf24" opacity="0.9"/>':'');
+  }).join('');
+  var sunRays=ST>=2?[120,240,360].map(function(x){return '<line x1="'+x+'" y1="25" x2="'+x+'" y2="235" stroke="#fde047" stroke-width="2" opacity="0.7"/>';}).join(''):'';
+  var hairs=ST>=1?[70,110,150,190,230,270,310,350,390].map(function(x){return '<path d="M'+x+' 180 Q'+(x-10)+' 155 '+(x+8)+' 145 Q'+(x+18)+' 155 '+x+' 180" fill="none" stroke="#f8fafc" stroke-width="2.5"/>';}).join(''):'';
+  var star=ST===3?'<g transform="translate(240,215)">'+[0,45,90,135,180,225,270,315].map(function(a){return '<ellipse rx="10" ry="38" transform="rotate('+a+') translate(0,-22)" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>';}).join('')+'<circle r="10" fill="#facc15"/><circle cx="-4" cy="-3" r="2.5" fill="#ca8a04"/><circle cx="4" cy="-2" r="2.5" fill="#ca8a04"/><circle cx="0" cy="4" r="2.5" fill="#ca8a04"/></g>':'';
+  app.innerHTML='<div class="top"><a class="pill" href="index.html">'+U.back+'</a><div>'+['fr','ru','en','it','he'].map(function(c){return '<button class="pill'+(L===c?' on':'')+'" onclick="L=\''+c+'\';R()">'+c.toUpperCase()+'</button>';}).join('')+'</div></div>'+
+  '<div style="font-size:11.5px;color:#9c7225;letter-spacing:1.4px;text-transform:uppercase">'+U.ep+'</div>'+
+  '<h2 style="margin:4px 0;font-weight:normal">'+U.h+'</h2>'+
+  '<svg viewBox="0 0 480 270">'+
+  '<circle cx="45" cy="35" r="22" fill="#facc15"/>'+
+  uvRays+sunRays+
+  '<rect x="50" y="180" width="380" height="75" rx="18" fill="#475569" stroke="#94a3b8" stroke-width="2"/>'+
+  hairs+star+
+  '</svg>'+
+  '<div class="st">'+U.s[ST]+'</div>'+
+  '<div>'+U.btns.map(function(b,i){return '<button class="btn" style="'+(ST===i?'outline:2.5px solid #2c2216':'opacity:.85')+'" onclick="ST='+i+';R()">'+b+'</button>';}).join('')+'</div>';
+}
+R();
+</script>
+</body>
+</html>
