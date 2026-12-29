@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mycélium • Подземный интернет леса</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:16px;text-align:center}
+.box{max-width:680px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;font-size:13.5px;cursor:pointer;margin:6px}
+.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:6px 12px;border-radius:18px;font-size:12px;text-decoration:none}
+svg{width:100%;max-width:480px;height:auto;border-radius:14px;background:#241a12;border:1.5px solid #b58932;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <a class="pill" href="index.html">← L’Ingénierie Secrète des Fleurs</a>
+    <span style="font-size:12px;color:#9c7225;font-weight:bold">🍄 Эпизод 1</span>
+  </div>
+  <h2 style="margin:6px 0;font-weight:normal">Mycélium • Подземная сеть леса</h2>
+  <svg viewBox="0 0 420 260">
+    <rect x="0" y="0" width="420" height="115" fill="#e9f2e6"/>
+    <rect x="85" y="65" width="14" height="50" fill="#6b4423"/><polygon points="92,15 62,75 122,75" fill="#3a6b35"/>
+    <rect x="315" y="75" width="10" height="40" fill="#6b4423"/><polygon points="320,38 298,82 342,82" fill="#528a4c"/>
+    <path d="M195 115 L195 95 C180 95, 180 80, 200 80 C220 80, 220 95, 205 95 L205 115 Z" fill="#f7d78b"/>
+    <path d="M92 115 Q140 165 200 155 T320 115" stroke="#d4af37" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>
+    <path d="M92 125 Q160 210 250 190 T320 125" stroke="#a88438" stroke-width="1.8" fill="none"/>
+    <circle id="sig1" cx="92" cy="115" r="6" fill="#fff3a1"/>
+    <circle id="sig2" cx="200" cy="155" r="5" fill="#7ee8fa"/>
+  </svg>
+  <div id="st" style="font-size:14px;color:#6e4f16;min-height:22px">Нажмите кнопку, чтобы запустить импульс по нитям мицелия</div>
+  <button class="btn" onclick="pulse()">⚡ Передать сигнал и питание по грибнице</button>
+</div>
+<script>
+var t=0,iv=null;
+function pulse(){clearInterval(iv);t=0;document.getElementById('st').textContent='✨ Импульс бежит по подземным нитям от большого дерева к молодому!';iv=setInterval(function(){t+=0.03;if(t>1){clearInterval(iv);document.getElementById('st').textContent='✓ Сигнал доставлен по сети мицелия';return;}var x=92+(320-92)*t,y=115+Math.sin(t*Math.PI)*45;document.getElementById('sig1').setAttribute('cx',x);document.getElementById('sig1').setAttribute('cy',y);document.getElementById('sig2').setAttribute('cx',412-x);},30);}
+</script>
+</body>
+</html>
