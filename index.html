@@ -92,3 +92,23 @@ var tabs=el('div','tabs');U.tabs.forEach(function(t,i){var tb=el('div','tab'+(TA
 if(TAB===0||TAB===1){
   var list=(TAB===0?FLOWERS:MUSHROOMS),gr=el('div','grid');
   list.forEach(function(ep){
+var cd=el('div','card'+(ep.url?' live':'')),tp=el('div');
+tp.appendChild(el('div','ep',(TAB===0?'🌸 Урок ':'🍄 Урок ')+ep.n));
+tp.appendChild(el('div','ctitle',ep[LANG]||ep.ru));
+if(ep.h)tp.appendChild(el('div','cdesc',ep.h));
+cd.appendChild(tp);
+if(ep.url){var a=el('a','btn',U.open);a.href=ep.url;cd.appendChild(a);}
+else{cd.appendChild(el('span','pill',U.soon,'text-align:center;opacity:.7;cursor:default'));}
+gr.appendChild(cd);
+});app.appendChild(gr);
+}else if(TAB===2){
+var bx=el('div','box');bx.appendChild(el('h2','',U.mHead,'color:#2c2216;font-weight:normal;margin-top:0'));bx.appendChild(el('p','',U.mSub,'color:#5c4b36;font-size:14.5px;line-height:1.6'));
+var gr=el('div','grid');gr.style.marginTop='12px';
+AUDIO_SERIES.forEach(function(item){var cd=el('div','card'+(item.live?' live':'')),tp=el('div');tp.appendChild(el('div','ep','Аудиовыпуск • № '+item.n));tp.appendChild(el('div','ctitle',item[LANG]||item.ru));cd.appendChild(tp);if(item.live){var a=el('a','btn',U.mBtn);a.href=M_URL;a.target='_blank';cd.appendChild(a);}else{cd.appendChild(el('span','pill',U.soon,'text-align:center;opacity:.7;cursor:default'));}gr.appendChild(cd);});
+bx.appendChild(gr);app.appendChild(bx);
+}else if(TAB===3){
+var bx=el('div','box');bx.appendChild(el('h2','',U.vHead,'color:#2c2216;font-weight:normal;margin-top:0'));bx.appendChild(el('p','',U.vSub,'color:#5c4b36;font-size:14.5px;line-height:1.6'));
+var it=el('div','card live','');it.style.marginTop='12px';it.appendChild(el('div','ctitle','L’Ingénierie Secrète des Fleurs • @ingénierie-fleur'));var a=el('a','btn',U.vBtn);a.href=YT_URL;a.target='_blank';it.appendChild(a);bx.appendChild(it);app.appendChild(bx);
+}else{
+var bx=el('div','box');bx.appendChild(el('h2','',U.aboutH,'color:#2c2216;font-weight:normal;margin-top:0'));bx.appendChild(el('p','',U.aboutP,'color:#2c2216;font-size:15.5px;line-height:1.7'));bx.appendChild(el('div','','© Marta Vakhtina • L’Ingénierie Secrète des Fleurs • 2026','margin-top:16px;font-size:12.5px;color:#9c7225'));app.appendChild(bx);
+}}render();
