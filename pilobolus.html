@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pilobolus • Грибная водяная пушка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:14px;text-align:center}
+.box{max-width:740px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:5px 11px;border-radius:18px;font-size:12px;text-decoration:none;cursor:pointer}
+.pill.on{background:#a87c2d;color:#fff;font-weight:bold}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 15px;border-radius:20px;font-weight:bold;font-size:12.5px;cursor:pointer;margin:4px}
+svg{width:100%;max-width:560px;height:auto;border-radius:14px;background:#ecfdf5;border:1.5px solid #b58932;margin:8px 0}
+.st{font-size:14.5px;color:#5c4b36;font-weight:bold;min-height:24px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var L='fr',ST=0;
+var T={
+  fr:{back:'← Retour',ep:'🍄 Épisode 2 • Balistique Biologique',h:'Pilobolus • Le Canon à Eau Fongique',btns:['1. Viseur optique','2. Pression hydraulique','3. Tir à 20 000 G !','4. Atterrissage sur l’herbe'],s:['La vésicule transparente agit comme une lentille pointée vers le soleil','L’eau gonfle la chambre jusqu’à une pression de 7 atmosphères','Explosion hydraulique : la capsule de spores part comme un boulet !','La capsule collante atterrit à 2 mètres sur l’herbe fraîche']},
+  ru:{back:'← Назад',ep:'🍄 Урок 2 • Биологическая баллистика',h:'Pilobolus • Грибная водяная пушка',btns:['1. Оптический прицел','2. Гидравлическое давление','3. Выстрел (20 000 G!)','4. Попадание на траву'],s:['Прозрачный пузырёк работает как линза и наводится точно на солнце','Вода накачивается внутрь, создавая давление в 7 атмосфер','Гидравлический взрыв: чёрная капсула спор вылетает как снаряд!','Липкая капсула приземляется на свежую траву в двух метрах от гриба']},
+  en:{back:'← Back',ep:'🍄 Lesson 2 • Biological Ballistics',h:'Pilobolus • The Fungal Water Cannon',btns:['1. Optical Sun Sight','2. Hydraulic Pressure','3. Launch (20,000 G!)','4. Landing on Grass'],s:['The transparent bulb acts as a lens aiming directly toward sunlight','Water pumps into the chamber up to 7 atmospheres of pressure','Hydraulic rupture: the black spore cap fires like a cannonball!','The sticky spore cap lands on fresh grass 2 meters away']},
+  it:{back:'← Indietro',ep:'🍄 Lezione 2 • Balistica Biologica',h:'Pilobolus • Il Cannone ad Acqua',btns:['1. Mirino ottico','2. Pressione idraulica','3. Lancio a 20.000 G!','4. Atterraggio sull’erba'],s:['La vescicola trasparente funge da lente puntata verso il sole','L’acqua gonfia la camera fino a 7 atmosfere di pressione','Esplosione idraulica: la capsula di spore parte come un proiettile!','La capsula adesiva atterra a 2 metri sull’erba fresca']},
+  he:{back:'חזרה ←',ep:'🍄 שיעור 2 • בליסטיקה ביולוגית',h:'Pilobolus • תותח המים של הפטרייה',btns:['1. כוונת אופטית לשמש','2. לחץ הידראולי','3. שיגור (20,000 G!)','4. נחיתה על העשב'],s:['הבועית השקופה פועלת כעדשה המכוונת בדיוק אל אור השמש','מים נשאבים פנימה ויוצרים לחץ של 7 אטמוספירות','פיצוץ הידראולי: קפסולת הנבגים נורית כמו פגז!','הקפסולה הדביקה נוחתת על עשב טרי במרחק שני מטרים']}
+};
+function R(){
+  var U=T[L],app=document.getElementById('app');app.dir=(L==='he'?'rtl':'ltr');
+  var tilt=ST===0?0:24;
+  var rx=ST===1?24:18,ry=ST===1?32:24;
+  var cap=ST<2?'<ellipse cx="0" cy="-68" rx="16" ry="9" fill="#1e293b"/>':(ST===2?'<ellipse cx="220" cy="85" rx="15" ry="9" transform="rotate(35 220 85)" fill="#1e293b"/><line x1="130" y1="155" x2="205" y2="95" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>':'<ellipse cx="385" cy="185" rx="15" ry="9" fill="#1e293b"/>');
+  app.innerHTML='<div class="top"><a class="pill" href="index.html">'+U.back+'</a><div>'+['fr','ru','en','it','he'].map(function(c){return '<button class="pill'+(L===c?' on':'')+'" onclick="L=\''+c+'\';R()">'+c.toUpperCase()+'</button>';}).join('')+'</div></div>'+
+  '<div style="font-size:11.5px;color:#9c7225;letter-spacing:1.4px;text-transform:uppercase">'+U.ep+'</div>'+
+  '<h2 style="margin:4px 0;font-weight:normal">'+U.h+'</h2>'+
+  '<svg viewBox="0 0 480 270">'+
+  '<circle cx="410" cy="42" r="24" fill="#facc15"/>'+
+  '<line x1="380" y1="62" x2="125" y2="170" stroke="#fde047" stroke-width="2" stroke-dasharray="5 5"/>'+
+  '<rect x="0" y="235" width="480" height="35" fill="#78350f"/>'+
+  '<path d="M360 235 Q375 180 390 165 M380 235 Q390 190 405 180 M400 235 Q405 185 420 175" stroke="#15803d" stroke-width="4" fill="none"/>'+
+  '<g transform="translate(110,235) rotate('+tilt+')">'+
+  '<rect x="-6" y="-45" width="12" height="45" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>'+
+  '<ellipse cx="0" cy="-50" rx="'+rx+'" ry="'+ry+'" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>'+
+  (ST<2?cap:'')+
+  '</g>'+
+  (ST>=2?cap:'')+
+  '</svg>'+
+  '<div class="st">'+U.s[ST]+'</div>'+
+  '<div>'+U.btns.map(function(b,i){return '<button class="btn" style="'+(ST===i?'outline:2.5px solid #2c2216':'opacity:.85')+'" onclick="ST='+i+';R()">'+b+'</button>';}).join('')+'</div>';
+}
+R();
+</script>
+</body>
+</html>
