@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Saxifraga • Живой алхимик</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:14px;text-align:center}
+.box{max-width:740px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:5px 11px;border-radius:18px;font-size:12px;text-decoration:none;cursor:pointer}
+.pill.on{background:#a87c2d;color:#fff;font-weight:bold}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 15px;border-radius:20px;font-weight:bold;font-size:12.5px;cursor:pointer;margin:4px}
+svg{width:100%;max-width:560px;height:auto;border-radius:14px;background:#faf4e6;border:1.5px solid rgba(168,124,45,.35);margin:8px 0}
+.st{font-size:14.5px;color:#5c4b36;font-weight:bold;min-height:24px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var L='fr',ST=0;
+var T={
+  fr:{back:'← Retour',ep:'🌸 Épisode 3 • Alchimie Minérale',h:'Saxifraga • L’Alchimiste du Granit',btns:['1. Graine dans la fissure','2. Acides organiques','3. Dissolution du granit','4. Feux d’atterrissage'],s:['Une graine minuscule tombe dans la fissure nue du rocher','Les racines libèrent des gouttes d’acides organiques naturels','La roche se dissout en minéraux nutritifs : la plante grandit !','Des points dorés s’allument sur les pétales pour guider le bourdon']},
+  ru:{back:'← Назад',ep:'🌸 Урок 3 • Минеральная алхимия',h:'Saxifraga • Камнеломка',btns:['1. Семя в трещине скалы','2. Выделение кислот','3. Растворение гранита','4. Посадочные огни'],s:['Крошечное семечко попадает в микротрещину голого гранита','Корни выделяют капли слабых органических кислот','Минерал растворяется и превращается в питание — цветок расцветает!','На белых лепестках зажигаются золотые точки-маяки для шмеля']},
+  en:{back:'← Back',ep:'🌸 Lesson 3 • Mineral Alchemy',h:'Saxifraga • Rock Alchemist',btns:['1. Seed in Rock Crack','2. Organic Acids','3. Dissolving Granite','4. Landing Lights'],s:['A tiny seed lands inside a microscopic crack in bare granite','Roots release droplets of weak organic acids','The mineral dissolves into nutrients — the plant blooms!','Golden landing dots light up on the petals to guide the bumblebee']},
+  it:{back:'← Indietro',ep:'🌸 Lezione 3 • Alchimia Minerale',h:'Saxifraga • Alchimista delle Rocce',btns:['1. Seme nella fessura','2. Acidi organici','3. Dissoluzione del granito','4. Luci di atterraggio'],s:['Un minuscolo seme cade nella fessura del granito nudo','Le radici rilasciano gocce di acidi organici naturali','Il minerale si scioglie in nutrimento: la pianta fiorisce!','Punti dorati si accendono sui petali come luci per il bombo']},
+  he:{back:'חזרה ←',ep:'🌸 שיעור 3 • אלכימיה מינרלית',h:'Saxifraga • שובר הסלעים',btns:['1. זרע בסדק','2. חומצות אורגניות','3. המסת הגרניט','4. אורות נחיתה'],s:['זרע זעיר נופל לתוך סדק צר בסלע הגרניט','השורשים מפרישים טיפות של חומצות אורגניות עדינות','הסלע מתמוסס והופך למזון — הצמח פורח!','נקודות זהב נדלקות על עלי הכותרת ומכוונות את הדבורה']}
+};
+function R(){
+  var U=T[L],app=document.getElementById('app');app.dir=(L==='he'?'rtl':'ltr');
+  var crack=ST>=2?'M220 140 L195 195 L180 265 L300 265 L285 195 L260 140':'M236 140 L232 210 L248 210 L244 140';
+  var drops=ST>=1?'<circle cx="215" cy="185" r="5" fill="#38bdf8"/><circle cx="265" cy="195" r="5" fill="#38bdf8"/><circle cx="240" cy="225" r="6" fill="#38bdf8"/>':'';
+  var mins=ST>=2?'<circle cx="205" cy="215" r="4" fill="#f59e0b"/><circle cx="275" cy="220" r="4" fill="#f59e0b"/><circle cx="230" cy="245" r="4" fill="#f59e0b"/>':'';
+  var flower=ST>=2?'<line x1="240" y1="140" x2="240" y2="75" stroke="#3a6b35" stroke-width="4"/><g transform="translate(240,75)">'+[0,72,144,216,288].map(function(a){return '<ellipse rx="14" ry="30" transform="rotate('+a+') translate(0,-20)" fill="#fff" stroke="#b58932" stroke-width="1.5"/>'+(ST===3?'<circle cx="0" cy="-14" r="3" transform="rotate('+a+')" fill="#f59e0b"/>':'');}).join('')+'<circle r="9" fill="#f7c948"/></g>':'<circle cx="240" cy="142" r="6" fill="#78350f"/>';
+  app.innerHTML='<div class="top"><a class="pill" href="index.html">'+U.back+'</a><div>'+['fr','ru','en','it','he'].map(function(c){return '<button class="pill'+(L===c?' on':'')+'" onclick="L=\''+c+'\';R()">'+c.toUpperCase()+'</button>';}).join('')+'</div></div>'+
+  '<div style="font-size:11.5px;color:#9c7225;letter-spacing:1.4px;text-transform:uppercase">'+U.ep+'</div>'+
+  '<h2 style="margin:4px 0;font-weight:normal">'+U.h+'</h2>'+
+  '<svg viewBox="0 0 480 280">'+
+  '<polygon points="40,270 110,140 370,140 440,270" fill="#78716c" stroke="#57534e" stroke-width="2"/>'+
+  '<path d="'+crack+'" fill="#d6cbb8"/>'+
+  (ST>=1?'<path d="M240 140 Q220 175 212 205 M240 140 Q260 180 268 210 M240 140 L240 225" stroke="#a16207" stroke-width="2.5" fill="none"/>':'')+
+  drops+mins+flower+
+  '</svg>'+
+  '<div class="st">'+U.s[ST]+'</div>'+
+  '<div>'+U.btns.map(function(b,i){return '<button class="btn" style="'+(ST===i?'outline:2.5px solid #2c2216':'opacity:.85')+'" onclick="ST='+i+';R()">'+b+'</button>';}).join('')+'</div>';
+}
+R();
+</script>
+</body>
+</html>
