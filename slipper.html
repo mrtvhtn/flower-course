@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cypripedium • Венерин башмачок</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:16px;text-align:center}
+.box{max-width:680px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer;margin:4px;text-decoration:none;display:inline-block}
+.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:6px 12px;border-radius:18px;font-size:12px;text-decoration:none}
+svg{width:100%;max-width:460px;height:auto;border-radius:14px;background:#f7f1e3;border:1px solid rgba(168,124,45,.3);margin:10px 0}
+</style>
+</head>
+<body>
+<div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <a class="pill" href="index.html">← L’Ingénierie Secrète des Fleurs</a>
+    <span style="font-size:12px;color:#9c7225;font-weight:bold">🌸 Эпизод 1</span>
+  </div>
+  <h2 style="margin:6px 0;font-weight:normal">Cypripedium • Венерин башмачок</h2>
+  <svg viewBox="0 0 400 280" id="sc">
+    <path d="M200 110 C130 40, 50 65, 30 95 C75 95, 135 105, 185 120 Z" fill="#6b1d2f"/>
+    <path d="M200 110 C270 40, 350 65, 370 95 C325 95, 265 105, 215 120 Z" fill="#6b1d2f"/>
+    <path d="M200 110 C175 35, 225 35, 200 110 Z" fill="#82243a"/>
+    <path d="M125 130 C115 215, 285 215, 275 130 C255 110, 145 110, 125 130 Z" fill="#f7c948" stroke="#c99e48" stroke-width="3"/>
+    <ellipse cx="200" cy="130" rx="52" ry="16" fill="#d99b16"/>
+    <circle cx="172" cy="162" r="9" fill="#fff9db" opacity="0.9"/>
+    <circle cx="228" cy="162" r="9" fill="#fff9db" opacity="0.9"/>
+    <circle cx="184" cy="126" r="6" fill="#8c5a19"/>
+    <circle cx="216" cy="126" r="6" fill="#fff3a1"/>
+    <g id="bee" transform="translate(80,55)">
+      <ellipse rx="14" ry="9" fill="#2c2216"/>
+      <rect x="-6" y="-8" width="4" height="16" fill="#f7c948"/>
+      <rect x="2" y="-8" width="4" height="16" fill="#f7c948"/>
+      <ellipse cx="-2" cy="-11" rx="7" ry="4" fill="#ffffff" opacity="0.8"/>
+      <circle id="pollen" cx="0" cy="-9" r="0" fill="#ffe600"/>
+    </g>
+  </svg>
+  <div id="lbl" style="font-size:14px;color:#6e4f16;min-height:22px;margin:4px 0">1. Шмель подлетает к яркому жёлтому башмачку</div>
+  <div>
+    <button class="btn" onclick="step(0)">1. Подлёт</button>
+    <button class="btn" onclick="step(1)">2. Внутри ловушки</button>
+    <button class="btn" onclick="step(2)">3. Светлые окошки и пыльца</button>
+    <button class="btn" onclick="step(3)">4. Выход наружу</button>
+  </div>
+</div>
+<script>
+var pts=[[80,55,0,'1. Шмель видит яркий жёлтый сигнал'],[200,165,0,'2. Скользкие края закрыты — шмель ищет путь к двум светлым окошкам'],[216,132,5,'3. Пробираясь к свету мимо пыльника, шмель получает золотую пыльцу'],[320,55,5,'4. Свобода! Шмель уносит пыльцу к следующему цветку']];
+function step(i){var p=pts[i];document.getElementById('bee').setAttribute('transform','translate('+p[0]+','+p[1]+')');document.getElementById('pollen').setAttribute('r',p[2]);document.getElementById('lbl').textContent=p[3];}
+</script>
+</body>
+</html>
