@@ -36,3 +36,59 @@ var UI={
   it:{top:'L’INGEGNERIA SEGRETA DEI FIORI • MARTA VAKHTINA',crest:'Animazioni Interattive • Fiori (15) e Funghi (10)',h1:'L’Ingegneria Segreta dei Fiori',lead:'Creato per tutti i bambini curiosi del mondo. Scopri in animazione come funziona ogni fiore e ogni fungo.',tap:'Tocca il fiore per aprire le animazioni',tabs:['🌸 Fiori (15)','🍄 Funghi (10)','🎵 Audio (10)','🎬 Lezioni Video','📖 Programma'],open:'✨ Avvia animazione',soon:'Prossimamente',mHead:'Ciclo Musicale ed Educativo • Marta Vakhtina',mSub:'Dieci composizioni strumentali originali di Marta Vakhtina.',mBtn:'🎵 Ascolta (Apple Music / Yandex) →',vHead:'Lezioni Video • @ingénierie-fleur',vSub:'Le lezioni parlate complete sono sul canale YouTube ufficiale.',vBtn:'🎬 Guarda su YouTube (@ingénierie-fleur) →',aboutH:'L’Ingegneria Segreta dei Fiori e dei Funghi',aboutP:'Programma educativo interattivo internazionale ideato dalla compositrice e pedagoga Marta Vakhtina per tutti i bambini curiosi del mondo.'},
   he:{top:'ההנדסה הסודית של הפרחים • מרתה וכטינה',crest:'אנימציות אינטראקטיביות • פרחים (15) ופטריות (10)',h1:'ההנדסה הסודית של הפרחים',lead:'נוצר עבור כל הילדים הסקרנים בעולם. גלו באנימציה כיצד פועל כל פרח וכל פטרייה.',tap:'לחצו על הפרח לפתיחת האנימציות',tabs:['🌸 פרחים (15)','🍄 פטריות (10)','🎵 שמע (10)','🎬 שיעורי וידאו','📖 התוכנית'],open:'✨ הפעל אנימציה',soon:'בקרוב',mHead:'סדרה מוזיקלית וחינוכית • מרתה וכטינה',mSub:'עשר יצירות אינסטרומנטליות מקוריות מאת מרתה וכטינה.',mBtn:'🎵 להאזנה (Apple Music / Yandex) ←',vHead:'שיעורי וידאו • @ingénierie-fleur',vSub:'השיעורים המלאים זמינים בערוץ היוטיוב הרשמי.',vBtn:'🎬 צפו ב-YouTube (@ingénierie-fleur) ←',aboutH:'ההנדסה הסודית של הפרחים והפטריות',aboutP:'תוכנית חינוכית אינטראקטיבית בינלאומית שנוצרה על ידי המלחינה והמחנכת מרתה וכטינה עבור כל הילדים הסקרנים בעולם.'}
 };
+var FLOWERS=[
+  {n:1,url:'slipper.html',ru:'1. Венерин башмачок и хитрые ловушки природы',fr:'1. Le Sabot de Vénus et les pièges ingénieux',en:'1. Lady’s Slipper & Clever Nature Traps',h:'Cypripedium, Linaria, Dicentra, Viola, Genista, Cytisus, Oxytropis, Cymbalaria, Erinus'},
+  {n:2,url:'lesson1.html',ru:'2. Подземные батарейки и пружины-сейфы',fr:'2. Batteries souterraines et ressorts-coffres',en:'2. Underground Batteries & Spring Vaults',h:'Cyclamen, Crocus, Galanthus, Scilla, Muscari, Hyacinthella, Erythronium, Colchicum, Fritillaria, Leucojum, Tulipa, Corydalis'},
+  {n:3,ru:'3. Живые алхимики, растворяющие гранит',fr:'3. Les alchimistes vivants dissolvant le granit',en:'3. Living Alchemists Dissolving Granite',h:'Saxifraga, Androsace, Draba, Alyssum, Arabis, Aubrieta, Iberis, Cerastium, Minuartia, Dianthus, Silene, Gypsophila, Acantholimon'},
+  {n:4,ru:'4. Водяные цистерны и восковая броня',fr:'4. Citernes d’eau et armure de cire',en:'4. Water Cisterns & Wax Armor',h:'Sempervivum, Sedum, Lewisia, Euphorbia'},
+  {n:5,ru:'5. Космические скафандры высокогорья',fr:'5. Scaphandres spatiaux de haute montagne',en:'5. High-Mountain Space Suits',h:'Leontopodium, Antennaria, Helichrysum, Artemisia, Santolina, Stachys, Helianthemum'},
+  {n:6,ru:'6. Тайная химия небесного цвета',fr:'6. La chimie secrète du bleu céleste',en:'6. Secret Chemistry of Sky Blue',h:'Globularia, Gentiana, Myosotis, Omphalodes, Ceratostigma, Campanula, Platycodon, Veronica, Vinca, Hepatica'},
+  {n:7,ru:'7. Дочери ветров и лепестки-обманки',fr:'7. Filles du vent et pétales trompeurs',en:'7. Daughters of the Wind & Decoy Petals',h:'Anemone, Pulsatilla, Adonis, Ranunculus, Trollius, Helleborus, Caltha, Callianthemum'},
+  {n:8,ru:'8. Капсулы с эфирным маслом и ароматные щиты',fr:'8. Capsules d’huiles essentielles et boucliers parfumés',en:'8. Essential Oil Capsules & Scent Shields',h:'Thymus, Lavandula, Origanum, Nepeta, Teucrium, Ajuga, Dracocephalum, Galeobdolon, Prunella, Hypericum'},
+  {n:9,ru:'9. Солнечные антенны и «пуговки» из сотен цветов',fr:'9. Antennes solaires et boutons de centaines de fleurs',en:'9. Solar Antennas & Buttons of Hundreds of Flowers',h:'Tanacetum, Aster, Achillea, Anthemis, Doronicum, Erigeron, Leucanthemum, Matricaria, Senecio, Solidago, Carlina, Centaurea, Chrysanthemum'},
+  {n:10,ru:'10. Ковры, удерживающие горы',fr:'10. Les tapis qui retiennent les montagnes',en:'10. Carpets Holding the Mountains',h:'Phlox, Heuchera, Armeria, Bergenia, Epimedium, Hosta, Lysimachia, Waldsteinia, Geum, Potentilla, Dryas'},
+  {n:11,ru:'11. Мастера весенних первоцветов и тенистых лесов',fr:'11. Maîtres des primevères et des forêts ombragées',en:'11. Masters of Spring Primroses & Shady Woods',h:'Primula, Convallaria, Cortusa, Soldanella, Liatris, Lychnis, Viscaria'},
+  {n:12,ru:'12. Живые барометры и ночные цветы',fr:'12. Baromètres vivants et fleurs nocturnes',en:'12. Living Barometers & Night Flowers',h:'Papaver, Oenothera, Geranium, Heliosperma, Onosma, Allium, Iris, Sisyrinchium'},
+  {n:13,ru:'13. Древние папоротники: растения без цветов',fr:'13. Fougères anciennes : plantes sans fleurs',en:'13. Ancient Ferns: Plants Without Flowers',h:'Phyllitis / Scolopendrium, Ceterach'},
+  {n:14,ru:'14. Карликовые деревья и горные кустарники',fr:'14. Arbres nains et arbustes de montagne',en:'14. Dwarf Trees & Mountain Shrubs',h:'Daphne, Rhododendron, Berberis, Cotoneaster, Salix, Calluna, Erica, Andromeda'},
+  {n:15,ru:'15. Редкие загадки природы и синтез законов',fr:'15. Énigmes rares de la nature et synthèse des lois',en:'15. Rare Nature Enigmas & Synthesis of Laws',h:'Hacquetia, Chrysosplenium, Hutchinsia'}
+];
+var MUSHROOMS=[
+  {n:1,url:'mushroom1.html',ru:'1. Мицелий — Подземный интернет леса',fr:'1. Le Mycélium — L’Internet souterrain de la forêt',en:'1. Mycelium — The Forest’s Underground Internet'},
+  {n:2,ru:'2. Пилобол — Грибная водяная пушка',fr:'2. Pilobolus — Le canon à eau fongique',en:'2. Pilobolus — The Fungal Water Cannon'},
+  {n:3,ru:'3. Мицена — Ночные лесные фонарики',fr:'3. Mycena — Les lanternes nocturnes de la forêt',en:'3. Mycena — Nocturnal Forest Lanterns'},
+  {n:4,ru:'4. Трюфель — Подземный парфюмер',fr:'4. La Truffe — Le parfumeur souterrain',en:'4. Truffle — The Underground Perfumer'},
+  {n:5,ru:'5. Дождевик — Дымовая шашка со спорами',fr:'5. La Vesse-de-loup — Le nuage de spores',en:'5. Puffball — The Spore Smoke Cloud'},
+  {n:6,ru:'6. Весёлка — Чемпион скорости роста',fr:'6. Le Phallus impudicus — Champion de vitesse',en:'6. Stinkhorn — Champion of Growth Speed'},
+  {n:7,ru:'7. Лишайник — Союз гриба и водоросли',fr:'7. Le Lichen — L’alliance du champignon et de l’algue',en:'7. Lichen — Alliance of Fungus & Algae'},
+  {n:8,ru:'8. Мухомор — Живой светофор и аптека леса',fr:'8. L’Amanite — Le signal vif de la forêt',en:'8. Fly Agaric — Forest Signal & Pharmacy'},
+  {n:9,ru:'9. Трутовик — Архитектор и разведчик деревьев',fr:'9. Le Polypore — Architecte des arbres',en:'9. Bracket Fungus — Tree Architect'},
+  {n:10,ru:'10. Кордицепс — Невидимый дирижёр природы',fr:'10. Le Cordyceps — Le chef d’orchestre invisible',en:'10. Cordyceps — Nature’s Invisible Conductor'}
+];
+var AUDIO_SERIES=[
+  {n:1,ru:'1. Эдельвейс — Зимний пуховик в горах',fr:'1. L’Edelweiss — La doudoune d’hiver des montagnes',en:'1. Edelweiss — Winter Down Jacket in the Mountains'},
+  {n:2,ru:'2. Недотрога — Лесной артиллерист',fr:'2. L’Impatiente — L’artilleur de la forêt',en:'2. Touch-Me-Not — The Forest Artilleryman'},
+  {n:3,ru:'3. Кувшинка Виктория — Цветок с собственным камином',fr:'3. Victoria regia — La fleur avec sa propre cheminée',en:'3. Victoria Water Lily — Flower with Its Own Fireplace'},
+  {n:4,ru:'4. Цветок и лист Лотоса — Секрет безупречной чистоты',fr:'4. Le Lotus — Le secret d’une pureté parfaite',en:'4. The Lotus — Secret of Spotless Purity'},
+  {n:5,ru:'5. Мимоза стыдливая — Цветок, который умеет прятаться',fr:'5. Le Mimosa pudique — La fleur qui sait se cacher',en:'5. Sensitive Mimosa — The Flower That Hides'},
+  {n:6,ru:'6. Подсолнух — Живой компас, идущий за солнцем',fr:'6. Le Tournesol — La boussole vivante qui suit le soleil',en:'6. Sunflower — Living Compass Following the Sun'},
+  {n:7,live:true,ru:'7. Одуванчик — Парашют с невидимым воздушным крылом',fr:'7. Le Pissenlit — Le parachute à l’aile invisible',en:'7. Dandelion — Parachute with an Invisible Air Wing'},
+  {n:8,ru:'8. Ночная красавица — Цветок, просыпающийся на закате',fr:'8. La Belle-de-Nuit — La fleur qui s’éveille au coucher du soleil',en:'8. Four O’Clock Flower — Waking at Sunset'},
+  {n:9,ru:'9. Подснежник — Цветок с собственной тёплой печкой',fr:'9. Le Perce-neige — La fleur avec son propre poêle chaud',en:'9. Snowdrop — Flower with Its Own Warm Stove'},
+  {n:10,ru:'10. Орхидея-зеркало — Цветок, который притворяется пчелой',fr:'10. L’Ophrys miroir — La fleur qui se déguise en abeille',en:'10. Mirror Orchid — The Flower Pretending to Be a Bee'}
+];
+function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
+function chime(){try{var x=new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99,1046.5].forEach(function(f,i){var o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,x.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+i*.12+1.1);o.connect(g);g.connect(x.destination);o.start(x.currentTime+i*.12);o.stop(x.currentTime+i*.12+1.2);});}catch(e){}}
+function render(){var app=document.getElementById('app'),U=UI[LANG];app.textContent='';document.body.dir=(LANG==='he'?'rtl':'ltr');
+var top=el('div','top');var brand=el('span','',U.top,'font-size:11.5px;color:#9c7225;letter-spacing:1.2px;font-weight:bold;cursor:pointer');brand.onclick=function(){SPLASH=true;render();};top.appendChild(brand);var sw=el('div','','','display:flex;gap:5px;flex-wrap:wrap');[['fr','FR'],['ru','RU'],['en','EN'],['it','IT'],['he','HE']].forEach(function(x){var b=el('button','pill'+(LANG===x[0]?' on':''),x[1]);b.onclick=function(){LANG=x[0];render();};sw.appendChild(b);});top.appendChild(sw);app.appendChild(top);
+if(SPLASH){
+  var sp=el('div','splash');sp.appendChild(el('div','crest',U.crest));sp.appendChild(el('h1','',U.h1));sp.appendChild(el('p','lead',U.lead));
+  var fb=el('button','fl-btn','');fb.title=U.tap;
+  fb.innerHTML='<svg viewBox="0 0 200 200" width="165" height="165"><g transform="translate(100,100)"><ellipse rx="22" ry="58" transform="rotate(0) translate(0,-34)" fill="#f3dfb6" stroke="#b58932" stroke-width="2"/><ellipse rx="22" ry="58" transform="rotate(60) translate(0,-34)" fill="#f8ecd1" stroke="#b58932" stroke-width="2"/><ellipse rx="22" ry="58" transform="rotate(120) translate(0,-34)" fill="#f3dfb6" stroke="#b58932" stroke-width="2"/><ellipse rx="22" ry="58" transform="rotate(180) translate(0,-34)" fill="#f8ecd1" stroke="#b58932" stroke-width="2"/><ellipse rx="22" ry="58" transform="rotate(240) translate(0,-34)" fill="#f3dfb6" stroke="#b58932" stroke-width="2"/><ellipse rx="22" ry="58" transform="rotate(300) translate(0,-34)" fill="#f8ecd1" stroke="#b58932" stroke-width="2"/><circle r="22" fill="#c99e48" stroke="#7d5814" stroke-width="2"/><circle r="10" fill="#fff8e7"/></g></svg>';
+  fb.onclick=function(){chime();SPLASH=false;render();};sp.appendChild(fb);sp.appendChild(el('div','','✨ '+U.tap,'color:#9c7225;font-size:13.5px;font-weight:bold;margin-top:8px'));app.appendChild(sp);return;
+}
+app.appendChild(el('div','crest',U.crest));app.appendChild(el('h1','',U.h1));app.appendChild(el('p','lead',U.lead));
+var tabs=el('div','tabs');U.tabs.forEach(function(t,i){var tb=el('div','tab'+(TAB===i?' act':''),t);tb.onclick=function(){TAB=i;render();};tabs.appendChild(tb);});app.appendChild(tabs);
+if(TAB===0||TAB===1){
+  var list=(TAB===0?FLOWERS:MUSHROOMS),gr=el('div','grid');
+  list.forEach(function(ep){
