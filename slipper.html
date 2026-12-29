@@ -2,51 +2,55 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Cypripedium • Венерин башмачок</title>
+<title>Cypripedium • Инженерный разрез</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:16px;text-align:center}
-.box{max-width:680px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
-.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer;margin:4px;text-decoration:none;display:inline-block}
-.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:6px 12px;border-radius:18px;font-size:12px;text-decoration:none}
-svg{width:100%;max-width:460px;height:auto;border-radius:14px;background:#f7f1e3;border:1px solid rgba(168,124,45,.3);margin:10px 0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;padding:14px;text-align:center}
+.box{max-width:740px;margin:0 auto;background:#fffdf8;border:2px solid #b58932;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(44,34,22,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(168,124,45,.12);border:1px solid #a87c2d;color:#6e4f16;padding:5px 11px;border-radius:18px;font-size:12px;text-decoration:none;cursor:pointer}
+.pill.on{background:#a87c2d;color:#fff;font-weight:bold}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 15px;border-radius:20px;font-weight:bold;font-size:12.5px;cursor:pointer;margin:4px}
+svg{width:100%;max-width:560px;height:auto;border-radius:14px;background:#faf4e6;border:1.5px solid rgba(168,124,45,.35);margin:8px 0}
+.st{font-size:14.5px;color:#5c4b36;font-weight:bold;min-height:24px;margin:6px 0}
 </style>
 </head>
 <body>
-<div class="box">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-    <a class="pill" href="index.html">← L’Ingénierie Secrète des Fleurs</a>
-    <span style="font-size:12px;color:#9c7225;font-weight:bold">🌸 Эпизод 1</span>
-  </div>
-  <h2 style="margin:6px 0;font-weight:normal">Cypripedium • Венерин башмачок</h2>
-  <svg viewBox="0 0 400 280" id="sc">
-    <path d="M200 110 C130 40, 50 65, 30 95 C75 95, 135 105, 185 120 Z" fill="#6b1d2f"/>
-    <path d="M200 110 C270 40, 350 65, 370 95 C325 95, 265 105, 215 120 Z" fill="#6b1d2f"/>
-    <path d="M200 110 C175 35, 225 35, 200 110 Z" fill="#82243a"/>
-    <path d="M125 130 C115 215, 285 215, 275 130 C255 110, 145 110, 125 130 Z" fill="#f7c948" stroke="#c99e48" stroke-width="3"/>
-    <ellipse cx="200" cy="130" rx="52" ry="16" fill="#d99b16"/>
-    <circle cx="172" cy="162" r="9" fill="#fff9db" opacity="0.9"/>
-    <circle cx="228" cy="162" r="9" fill="#fff9db" opacity="0.9"/>
-    <circle cx="184" cy="126" r="6" fill="#8c5a19"/>
-    <circle cx="216" cy="126" r="6" fill="#fff3a1"/>
-    <g id="bee" transform="translate(80,55)">
-      <ellipse rx="14" ry="9" fill="#2c2216"/>
-      <rect x="-6" y="-8" width="4" height="16" fill="#f7c948"/>
-      <rect x="2" y="-8" width="4" height="16" fill="#f7c948"/>
-      <ellipse cx="-2" cy="-11" rx="7" ry="4" fill="#ffffff" opacity="0.8"/>
-      <circle id="pollen" cx="0" cy="-9" r="0" fill="#ffe600"/>
-    </g>
-  </svg>
-  <div id="lbl" style="font-size:14px;color:#6e4f16;min-height:22px;margin:4px 0">1. Шмель подлетает к яркому жёлтому башмачку</div>
-  <div>
-    <button class="btn" onclick="step(0)">1. Подлёт</button>
-    <button class="btn" onclick="step(1)">2. Внутри ловушки</button>
-    <button class="btn" onclick="step(2)">3. Светлые окошки и пыльца</button>
-    <button class="btn" onclick="step(3)">4. Выход наружу</button>
-  </div>
-</div>
+<div class="box" id="app"></div>
 <script>
-var pts=[[80,55,0,'1. Шмель видит яркий жёлтый сигнал'],[200,165,0,'2. Скользкие края закрыты — шмель ищет путь к двум светлым окошкам'],[216,132,5,'3. Пробираясь к свету мимо пыльника, шмель получает золотую пыльцу'],[320,55,5,'4. Свобода! Шмель уносит пыльцу к следующему цветку']];
-function step(i){var p=pts[i];document.getElementById('bee').setAttribute('transform','translate('+p[0]+','+p[1]+')');document.getElementById('pollen').setAttribute('r',p[2]);document.getElementById('lbl').textContent=p[3];}
+var L='fr',ST=0;
+var T={
+  fr:{back:'← Retour',ep:'🌸 Épisode 1 • Coupe Technique',h:'Cypripedium • Piège-Labyrinthe',btns:['1. Attraction','2. Chute (Bords glissants)','3. Fenêtres lumineuses','4. Pistil → Pollen → Sortie'],s:['Signal jaune vif : le bourdon approche de l’ouverture','Bords recourbés et glissants : impossible de ressortir par le haut !','Deux fenêtres translucides éclairent le couloir étroit du fond','Contact avec le pistil, puis récolte du pollen doré à la sortie']},
+  ru:{back:'← Назад',ep:'🌸 Урок 1 • Инженерный разрез',h:'Cypripedium • Венерин башмачок',btns:['1. Приманка','2. Ловушка (скользкий край)','3. Светлые окошки','4. Пестик → Пыльца → Выход'],s:['Ярко-жёлтый оптический сигнал привлекает шмеля к входу','Края загнуты внутрь и покрыты скользким воском — вверх пути нет!','В глубине горят два полупрозрачных окошка, указывая выход','В узком коридоре шмель касается пестика, получает пыльцу и вылетает']},
+  en:{back:'← Back',ep:'🌸 Lesson 1 • Cross-Section',h:'Cypripedium • Lady’s Slipper Trap',btns:['1. Lure','2. Slippery Rim Trap','3. Translucent Windows','4. Pistil → Pollen → Exit'],s:['Bright yellow signal draws the bumblebee to the entrance','Inward-curved waxy rims block any upward escape!','Two translucent windows light up the narrow exit tunnel','The bee brushes the pistil, collects golden pollen, and exits']},
+  it:{back:'← Indietro',ep:'🌸 Lezione 1 • Sezione Tecnica',h:'Cypripedium • Trappola-Labirinto',btns:['1. Richiamo','2. Bordi scivolosi','3. Finestre luminose','4. Pistillo → Polline → Uscita'],s:['Il segnale giallo brillante attira il bombo verso l’ingresso','Bordi ricurvi e scivolosi: impossibile risalire dall’alto!','Due finestre traslucide illuminano lo stretto corridoio','Il bombo sfiora il pistillo, raccoglie il polline dorato ed esce']},
+  he:{back:'חזרה ←',ep:'🌸 שיעור 1 • חתך הנדסי',h:'Cypripedium • מלכודת המבוך',btns:['1. פיתיון','2. שוליים חלקלקים','3. חלונות אור','4. צלקת → אבקה → יציאה'],s:['האות הצהוב מושך את הדבורה אל פתח הנעל','השוליים החלקלקים מעוקלים פנימה וחוסמים חזרה למעלה!','שני חלונות שקופים מאירים את המסדרון הצר','הדבורה נוגעת בצלקת, אוספת אבקה זהובה ויוצאת לחופשי']}
+};
+var POS=[[85,75,0,0],[245,215,0,0],[285,175,1,0],[385,75,1,6]];
+function R(){
+  var U=T[L],p=POS[ST],app=document.getElementById('app');app.dir=(L==='he'?'rtl':'ltr');
+  app.innerHTML='<div class="top"><a class="pill" href="index.html">'+U.back+'</a><div>'+['fr','ru','en','it','he'].map(function(c){return '<button class="pill'+(L===c?' on':'')+'" onclick="L=\''+c+'\';R()">'+c.toUpperCase()+'</button>';}).join('')+'</div></div>'+
+  '<div style="font-size:11.5px;color:#9c7225;letter-spacing:1.4px;text-transform:uppercase">'+U.ep+'</div>'+
+  '<h2 style="margin:4px 0;font-weight:normal">'+U.h+'</h2>'+
+  '<svg viewBox="0 0 480 300">'+
+  '<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3a1" stop-opacity="0.8"/><stop offset="100%" stop-color="#fff3a1" stop-opacity="0"/></linearGradient></defs>'+
+  '<path d="M250 115 C150 45, 55 70, 35 100 C95 95, 165 105, 225 125 Z" fill="#6b1d2f"/>'+
+  '<path d="M250 115 C350 45, 445 70, 465 100 C405 95, 335 105, 275 125 Z" fill="#6b1d2f"/>'+
+  '<path d="M140 135 C120 265, 360 265, 340 135 C315 112, 165 112, 140 135 Z" fill="#f7c948" stroke="#b58932" stroke-width="3"/>'+
+  '<path d="M165 140 C150 245, 330 245, 315 140" fill="#fde68a" stroke="#d99b16" stroke-width="2" stroke-dasharray="5 3"/>'+
+  '<path d="M165 135 C180 152, 200 152, 205 135" fill="none" stroke="#9c7225" stroke-width="3"/>'+
+  '<path d="M275 135 C280 152, 300 152, 315 135" fill="none" stroke="#9c7225" stroke-width="3"/>'+
+  (p[2]?'<polygon points="315,60 355,60 315,185 275,185" fill="url(#sun)"/>':'')+
+  '<ellipse cx="290" cy="175" rx="14" ry="10" fill="#fffbeb" stroke="#d99b16" stroke-width="1.5"/>'+
+  '<ellipse cx="318" cy="165" rx="12" ry="9" fill="#fffbeb" stroke="#d99b16" stroke-width="1.5"/>'+
+  '<circle cx="268" cy="138" r="8" fill="#8c5a19"/>'+
+  '<circle cx="312" cy="132" r="8" fill="#ffe600" stroke="#b58932" stroke-width="1.5"/>'+
+  '<path d="M245 215 Q295 200 315 130" fill="none" stroke="#9c7225" stroke-width="2" stroke-dasharray="4 4"/>'+
+  '<g transform="translate('+p[0]+','+p[1]+')"><ellipse rx="16" ry="10" fill="#2c2216"/><rect x="-7" y="-9" width="4" height="18" fill="#f7c948"/><rect x="2" y="-9" width="4" height="18" fill="#f7c948"/><ellipse cx="-2" cy="-12" rx="8" ry="4.5" fill="#fff" opacity="0.85"/><circle cx="0" cy="-10" r="'+p[3]+'" fill="#ffe600"/></g>'+
+  '</svg>'+
+  '<div class="st">'+U.s[ST]+'</div>'+
+  '<div>'+U.btns.map(function(b,i){return '<button class="btn" style="'+(ST===i?'outline:2.5px solid #2c2216':'opacity:.85')+'" onclick="ST='+i+';R()">'+b+'</button>';}).join('')+'</div>';
+}
+R();
 </script>
 </body>
 </html>
