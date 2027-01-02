@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L’Ingénierie Secrète des Fleurs • Marta Vakhtina</title>
+<style>
+  :root {
+    --bg: #fdfdfb;
+    --ink: #1c1b18;
+    --muted: #5f5c53;
+    --subtle: #7a766c;
+    --line: rgba(28, 27, 24, 0.12);
+    --card: #ffffff;
+    --accent: #b89047;
+    --soft: #f6f4ee;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Entrance Screen */
+  #entrance {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    padding: 24px;
+    text-align: center;
+  }
+  #entrance.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #flowerBtn {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 46px;
+    cursor: pointer;
+    box-shadow: 0 12px 32px rgba(28, 27, 24, 0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #flowerBtn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 18px 40px rgba(184, 144, 71, 0.16);
+  }
+  .ent-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin: 24px 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .ent-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Main Container */
+  #app {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-kicker {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0;
+  }
+  .lang-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .lang-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .lang-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Navigation Tabs */
+  nav.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 24px 0 28px;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Cards Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(28, 27, 24, 0.05);
+  }
+  .card-num {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    margin: 0 0 6px;
+    font-weight: 400;
+  }
+  .card-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 0 16px;
+  }
+  .card-btn {
+    align-self: flex-start;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .card-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .card-btn.muted-btn {
+    border-color: var(--line);
+    color: var(--subtle);
+    cursor: default;
+  }
+  .card-btn.muted-btn:hover {
+    background: transparent;
+    color: var(--subtle);
+  }
+
+  /* About box */
+  .about-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    line-height: 1.7;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .about-box h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    color: var(--ink);
+    margin-top: 0;
+  }
+
+  /* Interactive Modal */
+  #lessonModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 27, 24, 0.55);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 16px;
+  }
+  #lessonModal.open { display: flex; }
+  .modal-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    max-width: 600px;
+    width: 100%;
+    padding: 26px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    text-align: center;
+  }
+  .close-modal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .stage-box {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    height: 240px;
+    margin: 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stage-box svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease;
+  }
+  .modal-exp {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .action-btn {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* Atelier Portal */
+  #light-atelier-portal {
+    max-width: 760px;
+    margin: 56px auto 24px;
+    padding: 36px 24px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+  }
+  .portal-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 10px;
+  }
+  .portal-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .portal-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 24px;
+  }
+  .portal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 14.5px;
+  }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--subtle);
+    margin-top: 40px;
+  }
+
+  /* Animations inside SVG */
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.45; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes burstSeed {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0.7); opacity: 0; }
+  }
+  .anim-active .glow-node {
+    animation: pulseGlow 1.6s infinite ease-in-out;
+    transform-origin: center;
+  }
+  .anim-active .seed-dot {
+    animation: burstSeed 1.4s infinite ease-out;
+  }
+  .anim-active .tilt-head {
+    transform: rotate(22deg);
+    transform-origin: 150px 150px;
+  }
+  .anim-active .close-leaves {
+    transform: scaleX(0.35);
+    transform-origin: 150px 120px;
+  }
+</style>
+</head>
+<body>
+
+<div id="entrance">
+  <button id="flowerBtn" aria-label="Open">🌸</button>
+  <h2 class="ent-title" id="entTitle">L’Ingénierie Secrète des Fleurs</h2>
+  <p class="ent-sub" id="entSub">Appuyer sur la fleur pour ouvrir les animations • Marta Vakhtina</p>
+</div>
+
+<div id="app">
+  <header>
+    <div>
+      <div class="brand-kicker" id="kickerText">Marta Vakhtina • Cours interactif</div>
+      <h1 id="mainTitle">L’Ingénierie Secrète des Fleurs</h1>
+    </div>
+    <div class="lang-bar">
+      <button class="lang-btn active" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="it">IT</button>
+      <button class="lang-btn" data-lang="he">HE</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flowers" id="tabFlowers">Fleurs (15)</button>
+    <button class="tab-btn" data-tab="mushrooms" id="tabMushrooms">Champignons (10)</button>
+    <button class="tab-btn" data-tab="audio" id="tabAudio">Cycle Audio (10)</button>
+    <button class="tab-btn" data-tab="about" id="tabAbout">À propos</button>
+  </nav>
+
+  <main id="contentArea"></main>
+
+  <section id="light-atelier-portal">
+    <div class="portal-kicker" id="atelierKicker">Atelier Lumineux • 10 Fleurs</div>
+    <h3 class="portal-title" id="atelierHeading">Dessine ta propre fleur avec un rayon de soleil</h3>
+    <p class="portal-desc" id="atelierDesc">Choisis l’une des dix fleurs du cours, trace sa silhouette lumineuse du bout du doigt et télécharge ton œuvre.</p>
+    <a id="atelierLink" class="portal-btn" href="atelier.html?lang=fr">✦ Ouvrir l’Atelier de Dessin Lumineux</a>
+  </section>
+
+  <footer>© 2026–2027 Marta Vakhtina • L’Ingénierie Secrète des Fleurs</footer>
+</div>
+
+<div id="lessonModal">
+  <div class="modal-card">
+    <button class="close-modal" id="closeModalBtn">×</button>
+    <div class="card-num" id="modalTag">Leçon interactive</div>
+    <h3 class="card-title" id="modalTitle"></h3>
+    <div class="stage-box" id="modalStage"></div>
+    <p class="modal-exp" id="modalExp"></p>
+    <button class="action-btn" id="triggerAnimBtn">✦ Lancer l’expérience</button>
+  </div>
+</div>
+
+<script>
+const UI = {
+  fr: {
+    entSub: "Appuyer sur la fleur pour ouvrir les animations • Marta Vakhtina",
+    kicker: "Marta Vakhtina • Cours scientifique et artistique",
+    title: "L’Ingénierie Secrète des Fleurs",
+    tabs: { flowers: "Fleurs (15)", mushrooms: "Champignons (10)", audio: "Cycle Audio (10)", about: "À propos" },
+    launch: "Lancer l’animation →",
+    expBtn: "✦ Activer l’expérience",
+    soon: "Bientôt disponible",
+    listen: "🎵 Écouter (Apple Music / Yandex) →",
+    aboutTitle: "À propos du programme",
+    aboutText: "« L’Ingénierie Secrète des Fleurs » est un parcours éducatif et poétique conçu par Marta Vakhtina pour les enfants et les curieux. À travers 15 mécanismes botaniques, 10 architectures fongiques, 10 récits musicaux et un atelier de dessin lumineux, chaque leçon révèle la géométrie, la physique et l’harmonie cachées du vivant.",
+    atelier: {
+      kicker: "Atelier Lumineux • 10 Fleurs",
+      heading: "Dessine ta propre fleur avec un rayon de soleil",
+      desc: "Choisis l’une des dix fleurs du cours, trace sa silhouette lumineuse du bout du doigt et télécharge ton œuvre.",
+      btn: "✦ Ouvrir l’Atelier de Dessin Lumineux"
+    }
+  },
+  ru: {
+    entSub: "Нажмите на цветок, чтобы открыть анимации • Марта Вахтина",
+    kicker: "Марта Вахтина • Научно-художественный курс",
+    title: "Тайная инженерия цветов",
+    tabs: { flowers: "Цветы (15)", mushrooms: "Грибы (10)", audio: "Аудиоцикл (10)", about: "О программе" },
+    launch: "Запустить анимацию →",
+    expBtn: "✦ Запустить опыт",
+    soon: "Скоро в выпуске",
+    listen: "🎵 Слушать (Apple Music / Яндекс) →",
+    aboutTitle: "О программе",
+    aboutText: "«Тайная инженерия цветов» — интерактивный научно-художественный курс Марты Вахтиной для детей и родителей. 15 живых механизмов растений, 10 архитектурных тайн грибов, 10 музыкальных историй и световая мастерская раскрывают геометрию, физику и гармонию живой природы.",
+    atelier: {
+      kicker: "Световая мастерская • 10 цветов",
+      heading: "Нарисуй свой цветок тёплым солнечным лучом",
+      desc: "Выбери любой из десяти цветков курса, обведи его сияющий силуэт и сохрани свою картину на память.",
+      btn: "✦ Открыть световую мастерскую цветов"
+    }
+  },
+  en: {
+    entSub: "Tap the flower to open the animations • Marta Vakhtina",
+    kicker: "Marta Vakhtina • Scientific & Artistic Course",
+    title: "The Secret Engineering of Flowers",
+    tabs: { flowers: "Flowers (15)", mushrooms: "Mushrooms (10)", audio: "Audio Cycle (10)", about: "About" },
+    launch: "Launch animation →",
+    expBtn: "✦ Activate experiment",
+    soon: "Coming soon",
+    listen: "🎵 Listen (Apple Music / Yandex) →",
+    aboutTitle: "About the Program",
+    aboutText: "“The Secret Engineering of Flowers” is an interactive educational and poetic journey created by Marta Vakhtina. Through 15 botanical mechanisms, 10 fungal architectures, 10 original musical stories, and a sunlight drawing studio, children discover the hidden geometry and harmony of nature.",
+    atelier: {
+      kicker: "Sunlight Studio • 10 Flowers",
+      heading: "Draw your own flower with a warm sunbeam",
+      desc: "Choose any of the ten flowers from the course, trace its glowing silhouette, and save your artwork.",
+      btn: "✦ Open the Sunlight Drawing Studio"
+    }
+  },
+  it: {
+    entSub: "Tocca il fiore per aprire le animazioni • Marta Vakhtina",
+    kicker: "Marta Vakhtina • Corso scientifico e artistico",
+    title: "L’Ingegneria Segreta dei Fiori",
+    tabs: { flowers: "Fiori (15)", mushrooms: "Funghi (10)", audio: "Ciclo Audio (10)", about: "Il progetto" },
+    launch: "Avvia animazione →",
+    expBtn: "✦ Attiva l’esperimento",
+    soon: "Prossimamente",
+    listen: "🎵 Ascolta (Apple Music / Yandex) →",
+    aboutTitle: "Il programma",
+    aboutText: "“L’Ingegneria Segreta dei Fiori” è un percorso interattivo creato da Marta Vakhtina per esplorare 15 meccanismi botanici, 10 architetture dei funghi, 10 racconti musicali e un atelier di disegno luminoso.",
+    atelier: {
+      kicker: "Atelier Luminoso • 10 Fiori",
+      heading: "Disegna il tuo fiore con un raggio di sole",
+      desc: "Scegli uno dei dieci fiori del corso, traccia la sua sagoma luminosa con un dito e scarica la tua opera.",
+      btn: "✦ Apri l’Atelier di Disegno Luminoso"
+    }
+  },
+  he: {
+    entSub: "לחצו על הפרח לפתיחת האנימציות • מרתה וכטינה",
+    kicker: "מרתה וכטינה • קורס מדעי ואמנותי",
+    title: "ההנדסה הסודית של הפרחים",
+    tabs: { flowers: "פרחים (15)", mushrooms: "פטריות (10)", audio: "סדרת שמע (10)", about: "אודות" },
+    launch: "הפעלת אנימציה ←",
+    expBtn: "✦ הפעלת הניסוי",
+    soon: "בקרוב",
+    listen: "🎵 האזנה (Apple Music / Yandex) ←",
+    aboutTitle: "אודות התוכנית",
+    aboutText: "״ההנדסה הסודית של הפרחים״ הוא מסע אינטראקטיבי שיצרה מרתה וכטינה לילדים ולסקרנים: 15 מנגנונים בוטניים, 10 מבנים של פטריות, 10 סיפורים מוזיקליים וסדנת ציור באור.",
+    atelier: {
+      kicker: "סדנת אור • 10 פרחים",
+      heading: "ציירו את הפרח שלכם בקרן שמש חמה",
+      desc: "בחרו אחד מעשרת הפרחים של הקורס, ציירו את קווי האור שלו ושמרו את היצירה שלכם.",
+      btn: "✦ פתיחת סדנת הציור באור"
+    }
+  }
+};
+
+const FLOWERS = [
+  { fr: "Sabot de Vénus", ru: "Венерин башмачок", en: "Lady’s Slipper Orchid", desc_fr: "Le piège glissant à sens unique pour guider l’abeille.", desc_ru: "Скользкая ловушка с односторонним выходом для опыления.", desc_en: "A one-way slippery chamber guiding bees past pollen.", mode: "glow" },
+  { fr: "L’Edelweiss", ru: "Эдельвейс", en: "Edelweiss", desc_fr: "La doudoune d’hiver qui filtre les rayons UV en haute montagne.", desc_ru: "Горная шубка из микроволокон, отражающая ультрафиолет.", desc_en: "Microscopic wool fibers shielding against mountain UV rays.", mode: "glow" },
+  { fr: "L’Impatiente", ru: "Недотрога", en: "Touch-Me-Not (Impatiens)", desc_fr: "La catapulte élastique qui projette ses graines au moindre contact.", desc_ru: "Пружинная катапульта, выстреливающая семена при касании.", desc_en: "A coiled seed pod catapult launching seeds on touch.", mode: "burst" },
+  { fr: "Victoria regia", ru: "Виктория регия", en: "Giant Water Lily", desc_fr: "La feuille géante à nervures porteuses et cœur chauffant.", desc_ru: "Лист с ребристым каркасом и собственным «камином» внутри.", desc_en: "Ribbed floating architecture with a self-warming blossom.", mode: "glow" },
+  { fr: "Le Lotus", ru: "Лотос", en: "Sacred Lotus", desc_fr: "L’effet autonettoyant grâce aux micro-cristaux hydrophobes.", desc_ru: "Эффект самоочищения за счёт микрорельефа лепестков.", desc_en: "Micro-textured petals that repel water and dust.", mode: "glow" },
+  { fr: "Le Mimosa pudique", ru: "Мимоза стыдливая", en: "Sensitive Mimosa", desc_fr: "Le repli hydraulique instantané des feuilles au toucher.", desc_ru: "Мгновенное складывание листьев за счёт давления воды.", desc_en: "Rapid hydraulic leaf folding triggered by touch.", mode: "leaves" },
+  { fr: "Le Tournesol", ru: "Подсолнух", en: "Sunflower", desc_fr: "La boussole solaire et la spirale mathématique de Fibonacci.", desc_ru: "Живой солнечный компас и спираль Фибоначчи.", desc_en: "Solar tracking compass and Fibonacci seed spirals.", mode: "tilt" },
+  { fr: "Le Pissenlit", ru: "Одуванчик", en: "Dandelion", desc_fr: "Le parachute à vortex d’air qui vole sur des kilomètres.", desc_ru: "Парашют с воздушным вихрем, летящий на километры.", desc_en: "Vortex-ring parachute flight carrying seeds afar.", mode: "burst" },
+  { fr: "La Belle-de-Nuit", ru: "Ночная красавица", en: "Four O’Clock Flower", desc_fr: "L’horloge biologique qui s’ouvre au coucher du soleil.", desc_ru: "Биологические часы, раскрывающие бутон на закате.", desc_en: "Circadian blossom opening precisely at sunset.", mode: "glow" },
+  { fr: "Le Perce-neige", ru: "Подснежник", en: "Snowdrop", desc_fr: "Le antigel naturel qui fait fondre la neige autour de la tige.", desc_ru: "Природный обогрев, протаивающий лунку в снегу.", desc_en: "Natural thermogenesis melting a ring in the snow.", mode: "glow" },
+  { fr: "L’Ophrys miroir", ru: "Офрис зеркальный", en: "Mirror Orchid", desc_fr: "Le mimétisme optique et olfactif imitant une abeille.", desc_ru: "Оптическая и ароматическая мимикрия под пчелу.", desc_en: "Optical and scent mimicry resembling a bee.", mode: "glow" },
+  { fr: "La Sauge des prés", ru: "Шалфей луговой", en: "Meadow Sage", desc_fr: "Le levier mécanique qui dépose le pollen sur le dos du bourdon.", desc_ru: "Рычажный механизм, опускающий тычинку на спинку шмеля.", desc_en: "A mechanical stamen lever dusting visiting bumblebees.", mode: "tilt" },
+  { fr: "La Cardère", ru: "Ворсянка", en: "Teasel", desc_fr: "Les réservoirs d’eau de pluie formés par les feuilles soudées.", desc_ru: "Чаши-водосборники из сросшихся вокруг стебля листьев.", desc_en: "Rainwater reservoirs formed by fused stem leaves.", mode: "glow" },
+  { fr: "L’Arum tacheté", ru: "Аронник", en: "Lords-and-Ladies", desc_fr: "La chambre thermique parfumée qui attire les moucherons.", desc_ru: "Тёплая камера-ловушка для ночных опылителей.", desc_en: "A warm aromatic chamber attracting night pollinators.", mode: "glow" },
+  { fr: "La Silène noctiflore", ru: "Смолёвка ночная", en: "Night-Flowering Catchfly", desc_fr: "Le parfum nocturne synchronisé avec les papillons de nuit.", desc_ru: "Ночной аромат, синхронизированный с полётом бражников.", desc_en: "Nocturnal fragrance timed for hawk-moth flight.", mode: "burst" }
+];
+
+const MUSHROOMS = [
+  { fr: "Le Mycélium", ru: "Мицелий", en: "Mycelium Network", desc_fr: "Le réseau souterrain qui relie et nourrit les arbres de la forêt.", desc_ru: "Подземная сеть связи и обмена питанием между деревьями.", desc_en: "The underground network connecting forest trees.", mode: "glow" },
+  { fr: "Le Pilobolus", ru: "Пилобол", en: "Hat-Thrower Fungus", desc_fr: "Le canon à eau microscopique orienté vers la lumière.", desc_ru: "Микроскопическая водяная пушка, бьющая точно на свет.", desc_en: "A microscopic pressurized water cannon aimed at light.", mode: "burst" },
+  { fr: "La Mycène lumineuse", ru: "Мицена светящаяся", en: "Bioluminescent Mycena", desc_fr: "La lumière froide nocturne qui attire les insectes dans l’ombre.", desc_ru: "Холодное ночное свечение для привлечения насекомых.", desc_en: "Cold bioluminescent glow in the night forest.", mode: "glow" },
+  { fr: "La Vesse-de-loup", ru: "Дождевик", en: "Puffball Mushroom", desc_fr: "Le soufflet élastique qui libère un nuage de spores sous la pluie.", desc_ru: "Упругий купол, выпускающий облако спор от капли дождя.", desc_en: "A raindrop-powered bellows releasing spore clouds.", mode: "burst" },
+  { fr: "Le Coprin chevelu", ru: "Навозник белый", en: "Shaggy Ink Cap", desc_fr: "L’autodigestion enzymatique qui transforme le chapeau en encre.", desc_ru: "Ферментативное превращение шляпки в чёрные чернила.", desc_en: "Enzymatic transformation of the cap into dark ink.", mode: "glow" },
+  { fr: "Le Nid d’oiseau", ru: "Бокальчик", en: "Bird’s Nest Fungus", desc_fr: "Les petites coupes à œufs propulsées par les gouttes de pluie.", desc_ru: "Крошечные «гнёзда», из которых дождь выбивает капсулы.", desc_en: "Miniature splash cups launching spore packets in rain.", mode: "burst" },
+  { fr: "L’Amanite tue-mouches", ru: "Мухомор красный", en: "Fly Agaric", desc_fr: "La symbiose mycorhizienne avec les racines du bouleau.", desc_ru: "Грибокорень — взаимопомощь с корнями берёзы и ели.", desc_en: "Mycorrhizal partnership with birch and spruce roots.", mode: "glow" },
+  { fr: "Le Phallus impudicus", ru: "Весёлка обыкновенная", en: "Common Stinkhorn", desc_fr: "La croissance ultra-rapide par pression hydraulique.", desc_ru: "Сверхбыстрый рост за счёт гидравлического давления.", desc_en: "Ultra-fast hydraulic extension within hours.", mode: "tilt" },
+  { fr: "L’Amadouvier", ru: "Трутовик", en: "Tinder Fungus", desc_fr: "Les anneaux de croissance annuels et la fibre isolante.", desc_ru: "Годовые кольца роста и природная пробковая структура.", desc_en: "Layered perennial growth rings and insulating fiber.", mode: "glow" },
+  { fr: "La Truffe noire", ru: "Чёрный трюфель", en: "Black Truffle", desc_fr: "Le langage chimique souterrain qui guide les animaux.", desc_ru: "Подземный ароматический сигнал для лесных жителей.", desc_en: "Subterranean scent signaling to forest animals.", mode: "glow" }
+];
+
+const AUDIO_LIST = [
+  { n: 1, title: "L’Edelweiss — La doudoune d’hiver des montagnes", live: false },
+  { n: 2, title: "L’Impatiente — L’artilleur de la forêt", live: false },
+  { n: 3, title: "Victoria regia — La fleur avec sa propre cheminée", live: false },
+  { n: 4, title: "Le Lotus — Le secret d’une pureté parfaite", live: false },
+  { n: 5, title: "Le Mimosa pudique — La fleur qui sait se cacher", live: false },
+  { n: 6, title: "Le Tournesol — La boussole vivante qui suit le soleil", live: false },
+  { n: 7, title: "Le Pissenlit — Le parachute à l’aile invisible", live: true },
+  { n: 8, title: "La Belle-de-Nuit — La fleur qui s’éveille au coucher du soleil", live: false },
+  { n: 9, title: "Le Perce-neige — La fleur avec son propre poêle chaud", live: false },
+  { n: 10, title: "L’Ophrys miroir — La fleur qui se déguise en abeille", live: false }
+];
+
+let lang = "fr";
+let tab = "flowers";
+
+function pick(item, field) {
+  if (lang === "ru") return item[field + "_ru"] || item.ru || item.fr;
+  if (lang === "en") return item[field + "_en"] || item.en || item.fr;
+  return item[field + "_fr"] || item.fr;
+}
+
+function renderSVG(mode) {
+  return `
+  <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+    <circle class="glow-node" cx="150" cy="95" r="54" fill="rgba(212,175,55,0.22)"/>
+    <path d="M150 200 C150 165, 148 135, 150 105" stroke="#5f7a58" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="close-leaves">
+      <path d="M150 155 Q118 142 108 162 Q132 168 150 155Z" fill="#7c9a73"/>
+      <path d="M150 145 Q182 132 192 152 Q168 158 150 145Z" fill="#7c9a73"/>
+    </g>
+    <g class="tilt-head">
+      <circle cx="150" cy="95" r="22" fill="#f3d27a" stroke="#b89047" stroke-width="1.5"/>
+      <circle cx="150" cy="62" r="10" fill="#fff7df" stroke="#b89047" stroke-width="1"/>
+      <circle cx="183" cy="95" r="10" fill="#fff7df" stroke="#b89047" stroke-width="1"/>
+      <circle cx="150" cy="128" r="10" fill="#fff7df" stroke="#b89047" stroke-width="1"/>
+      <circle cx="117" cy="95" r="10" fill="#fff7df" stroke="#b89047" stroke-width="1"/>
+      <circle cx="150" cy="95" r="8" fill="#b89047"/>
+    </g>
+    <circle class="seed-dot" cx="150" cy="95" r="4" fill="#d49b35" style="--tx:-55px;--ty:-48px;"/>
+    <circle class="seed-dot" cx="150" cy="95" r="4" fill="#d49b35" style="--tx:58px;--ty:-44px;"/>
+    <circle class="seed-dot" cx="150" cy="95" r="3.5" fill="#d49b35" style="--tx:-45px;--ty:32px;"/>
+    <circle class="seed-dot" cx="150" cy="95" r="3.5" fill="#d49b35" style="--tx:48px;--ty:30px;"/>
+  </svg>`;
+}
+
+function openLesson(item, idx, prefix) {
+  const t = UI[lang] || UI.fr;
+  document.getElementById("modalTag").textContent = prefix + " • № " + (idx + 1);
+  document.getElementById("modalTitle").textContent = item[lang] || item.fr;
+  document.getElementById("modalExp").textContent = pick(item, "desc");
+  const stage = document.getElementById("modalStage");
+  stage.classList.remove("anim-active");
+  stage.innerHTML = renderSVG(item.mode);
+  document.getElementById("triggerAnimBtn").textContent = t.expBtn;
+  document.getElementById("lessonModal").classList.add("open");
+}
+
+function render() {
+  const t = UI[lang] || UI.fr;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+
+  document.getElementById("entTitle").textContent = t.title;
+  document.getElementById("entSub").textContent = t.entSub;
+  document.getElementById("kickerText").textContent = t.kicker;
+  document.getElementById("mainTitle").textContent = t.title;
+
+  document.getElementById("tabFlowers").textContent = t.tabs.flowers;
+  document.getElementById("tabMushrooms").textContent = t.tabs.mushrooms;
+  document.getElementById("tabAudio").textContent = t.tabs.audio;
+  document.getElementById("tabAbout").textContent = t.tabs.about;
+
+  document.getElementById("atelierKicker").textContent = t.atelier.kicker;
+  document.getElementById("atelierHeading").textContent = t.atelier.heading;
+  document.getElementById("atelierDesc").textContent = t.atelier.desc;
+  const link = document.getElementById("atelierLink");
+  link.textContent = t.atelier.btn;
+  link.href = "atelier.html?lang=" + lang;
+
+  const area = document.getElementById("contentArea");
+  if (tab === "flowers" || tab === "mushrooms") {
+    const list = tab === "flowers" ? FLOWERS : MUSHROOMS;
+    const prefix = tab === "flowers" ? (lang === "ru" ? "Урок" : "Leçon") : (lang === "ru" ? "Гриб" : "Champignon");
+    area.innerHTML = `<div class="grid">${list.map((it, i) => `
+      <article class="card">
+        <div>
+          <div class="card-num">${prefix} • № ${i + 1}</div>
+          <h3 class="card-title">${it[lang] || it.fr}</h3>
+          <p class="card-sub">${pick(it, "desc")}</p>
+        </div>
+        <button class="card-btn" data-idx="${i}">${t.launch}</button>
+      </article>`).join("")}</div>`;
+    area.querySelectorAll(".card-btn").forEach(btn => {
+      btn.addEventListener("click", () => openLesson(list[Number(btn.dataset.idx)], Number(btn.dataset.idx), prefix));
+    });
+  } else if (tab === "audio") {
+    area.innerHTML = `<div class="grid">${AUDIO_LIST.map(a => `
+      <article class="card">
+        <div>
+          <div class="card-num">Audio • № ${a.n}</div>
+          <h3 class="card-title">${a.title}</h3>
+          <p class="card-sub">Marta Vakhtina • Composition originale</p>
+        </div>
+        ${a.live
+          ? `<a class="card-btn" href="https://music.apple.com/" target="_blank" rel="noopener">${t.listen}</a>`
+          : `<span class="card-btn muted-btn">${t.soon}</span>`}
+      </article>`).join("")}</div>`;
+  } else {
+    area.innerHTML = `<div class="about-box"><h2>${t.aboutTitle}</h2><p>${t.aboutText}</p></div>`;
+  }
+}
+
+document.getElementById("flowerBtn").addEventListener("click", () => {
+  document.getElementById("entrance").classList.add("hidden");
+});
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    lang = btn.dataset.lang;
+    render();
+  });
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    tab = btn.dataset.tab;
+    render();
+  });
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  document.getElementById("lessonModal").classList.remove("open");
+});
+
+document.getElementById("triggerAnimBtn").addEventListener("click", () => {
+  document.getElementById("modalStage").classList.toggle("anim-active");
+});
+
+render();
+</script>
+</body>
+</html>
