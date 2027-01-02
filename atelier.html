@@ -1,397 +1,131 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>L’Ingénierie Secrète des Fleurs — Atelier de Dessin Lumineux • Marta Vakhtina</title>
+<title>Atelier Lumineux • L'Ingénierie Secrète des Fleurs</title>
 <style>
-  :root {
-    --bg: #fdfdfb;
-    --ink: #1c1b18;
-    --muted: #6f6c63;
-    --border: rgba(28, 27, 24, 0.14);
-    --gold: #c9a86a;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
-    width: 100%;
-    height: 100%;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow: hidden;
-    touch-action: none;
-  }
-  .app {
-    display: flex;
-    flex-direction: column;
-    width: 100vw;
-    height: 100dvh;
-    padding: 10px 14px 12px;
-    max-width: 1100px;
-    margin: 0 auto;
+    margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1c1b18; color: #fdfdfb;
+    display: flex; flex-direction: column;
   }
   .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; background: rgba(255,255,255,0.92); color: #1c1b18;
+    border-bottom: 1px solid rgba(28,27,24,0.08); z-index: 10; flex-shrink: 0;
   }
   .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 12.5px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .back-btn:hover { background: rgba(28, 27, 24, 0.05); }
-  .title-block {
-    text-align: center;
-    flex: 1;
-    min-width: 200px;
-  }
-  .title-block h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(15px, 2.2vw, 20px);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
-  .title-block p {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .lang-switch {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-  }
-  .lang-btn {
-    padding: 5px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .lang-btn.active {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-  }
-  .flowers-strip {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 8px 2px;
-    scrollbar-width: none;
-    flex-shrink: 0;
-    touch-action: pan-x;
-  }
-  .flowers-strip::-webkit-scrollbar { display: none; }
-  .flower-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
+    text-decoration: none; color: #1c1b18; font-size: 13px; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(28,27,24,0.18);
     background: #fff;
-    color: var(--ink);
-    font-size: 12px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.2s ease;
   }
-  .flower-pill.active {
-    border-color: var(--ink);
-    background: #f5f2ea;
-    font-weight: 600;
+  .langs { display: flex; gap: 4px; }
+  .langs button {
+    border: 1px solid rgba(28,27,24,0.15); background: transparent; color: #1c1b18;
+    font-size: 11px; padding: 4px 8px; border-radius: 999px; cursor: pointer;
   }
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    border: 1px solid rgba(0,0,0,0.12);
+  .langs button.active { background: #1c1b18; color: #fdfdfb; border-color: #1c1b18; }
+  .flower-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding: 8px 14px;
+    background: rgba(255,255,255,0.86); border-bottom: 1px solid rgba(28,27,24,0.08);
+    flex-shrink: 0; scrollbar-width: none;
   }
-  .canvas-stage {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
-    padding: 4px 0;
-    position: relative;
+  .flower-strip::-webkit-scrollbar { display: none; }
+  .f-pill {
+    white-space: nowrap; border: 1px solid rgba(28,27,24,0.16); background: #fff;
+    color: #1c1b18; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
   }
-  .canvas-frame {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    height: 100%;
-    max-height: 100%;
-    max-width: 100%;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 12px 34px rgba(28, 27, 24, 0.08);
-    border: 1px solid rgba(28, 27, 24, 0.08);
+  .f-pill.active { background: #1c1b18; color: #fdfdfb; border-color: #1c1b18; }
+  .stage {
+    position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 12px; overflow: hidden;
   }
-  canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
+  .canvas-box {
+    position: relative; width: min(88vw, 62dvh, 560px); height: min(88vw, 62dvh, 560px);
+    border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
     touch-action: none;
-    cursor: crosshair;
   }
-  #guideCanvas { pointer-events: none; }
-  .controls-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-    flex-shrink: 0;
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #guideCanvas { pointer-events: none; transition: opacity 0.25s ease; }
+  .bottom-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 14px 14px; background: rgba(255,255,255,0.92); color: #1c1b18;
+    border-top: 1px solid rgba(28,27,24,0.08); flex-shrink: 0;
   }
-  .ctrl-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: #fff;
-    font-size: 12px;
-    color: var(--ink);
+  .tool-btn {
+    border: 1px solid rgba(28,27,24,0.18); background: #fff; color: #1c1b18;
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
   }
-  input[type="range"] {
-    width: 68px;
-    accent-color: #c79a4b;
-    cursor: pointer;
-  }
-  .ctrl-btn {
-    padding: 7px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--ink);
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .ctrl-btn:hover { background: #f5f2ea; }
-  .download-btn {
-    padding: 8px 18px;
-    border-radius: 999px;
-    border: none;
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-  }
-  .download-btn:hover { opacity: 0.88; }
+  .tool-btn.primary { background: #1c1b18; color: #fdfdfb; border-color: #1c1b18; font-weight: 500; }
+  .size-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5f5c53; }
+  input[type=range] { width: 76px; accent-color: #1c1b18; }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="top-bar">
-    <a href="index.html" class="back-btn" id="backBtn">← Retour au cours</a>
-    <div class="title-block">
-      <h1 id="mainTitle">L’Ingénierie Secrète des Fleurs — Atelier Lumineux</h1>
-      <p id="subTitle">Dessine la fleur de la leçon avec un rayon de soleil et télécharge ton œuvre</p>
-    </div>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button class="lang-btn active" data-lang="fr">FR</button>
-      <button class="lang-btn" data-lang="ru">RU</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="it">IT</button>
-      <button class="lang-btn" data-lang="he">HE</button>
-    </div>
-  </div>
 
-  <div class="flowers-strip" id="flowersStrip"></div>
-
-  <div class="canvas-stage" id="canvasStage">
-    <div class="canvas-frame" id="canvasFrame">
-      <canvas id="bgCanvas" width="1200" height="1200"></canvas>
-      <canvas id="drawCanvas" width="1200" height="1200"></canvas>
-      <canvas id="guideCanvas" width="1200" height="1200"></canvas>
-    </div>
-  </div>
-
-  <div class="controls-bar">
-    <div class="ctrl-group">
-      <span id="rayLabel">Rayon de soleil</span>
-      <input type="range" id="sizeRange" min="4" max="22" value="10">
-    </div>
-    <button class="ctrl-btn" id="guideBtn">Modèle : oui</button>
-    <button class="ctrl-btn" id="undoBtn">Annuler</button>
-    <button class="ctrl-btn" id="clearBtn">Effacer</button>
-    <button class="download-btn" id="downloadBtn">✦ Télécharger le dessin lumineux</button>
+<div class="top-bar">
+  <a href="index.html" class="back-btn" id="backBtn">← Cours</a>
+  <div style="font-family: Georgia, serif; font-size: 15px;" id="titleLabel">Atelier Lumineux</div>
+  <div class="langs" id="langBar">
+    <button data-l="fr">FR</button>
+    <button data-l="ru">RU</button>
+    <button data-l="en">EN</button>
+    <button data-l="it">IT</button>
+    <button data-l="he">HE</button>
   </div>
 </div>
 
+<div class="flower-strip" id="flowerStrip"></div>
+
+<div class="stage" id="stageBg">
+  <div class="canvas-box" id="canvasBox">
+    <canvas id="bgCanvas" width="900" height="900"></canvas>
+    <canvas id="drawCanvas" width="900" height="900"></canvas>
+    <canvas id="guideCanvas" width="900" height="900"></canvas>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="size-wrap">
+    <span>☀</span>
+    <input type="range" id="brushSize" min="8" max="34" value="18">
+  </div>
+  <button class="tool-btn" id="guideBtn">Contour: ON</button>
+  <button class="tool-btn" id="clearBtn">Effacer</button>
+  <button class="tool-btn primary" id="saveBtn">✦ Télécharger</button>
+</div>
+
 <script>
-const I18N = {
-  fr: {
-    dir: "ltr",
-    back: "← Retour au cours",
-    title: "L’Ingénierie Secrète des Fleurs — Atelier Lumineux",
-    sub: "Dessine la fleur de la leçon avec un rayon de soleil et télécharge ton œuvre",
-    ray: "Rayon de soleil",
-    guideOn: "Modèle : oui",
-    guideOff: "Modèle : non",
-    undo: "Annuler",
-    clear: "Effacer",
-    download: "✦ Télécharger le dessin lumineux",
-    flowers: [
-      "1. L’Edelweiss",
-      "2. L’Impatiente",
-      "3. Victoria regia",
-      "4. Le Lotus",
-      "5. Le Mimosa pudique",
-      "6. Le Tournesol",
-      "7. Le Pissenlit",
-      "8. La Belle-de-Nuit",
-      "9. Le Perce-neige",
-      "10. L’Ophrys miroir"
-    ]
-  },
-  ru: {
-    dir: "ltr",
-    back: "← Вернуться к курсу",
-    title: "Тайная инженерия цветов — Световая мастерская",
-    sub: "Нарисуй цветок урока тёплым солнечным лучом и сохрани свою картину",
-    ray: "Луч солнца",
-    guideOn: "Подсказка: вкл",
-    guideOff: "Подсказка: выкл",
-    undo: "Отменить",
-    clear: "Очистить",
-    download: "✦ Скачать рисунок светом",
-    flowers: [
-      "1. Эдельвейс",
-      "2. Недотрога",
-      "3. Виктория регия",
-      "4. Лотос",
-      "5. Мимоза стыдливая",
-      "6. Подсолнух",
-      "7. Одуванчик",
-      "8. Ночная красавица",
-      "9. Подснежник",
-      "10. Офрис зеркальный"
-    ]
-  },
-  en: {
-    dir: "ltr",
-    back: "← Back to the course",
-    title: "The Secret Engineering of Flowers — Sunlight Studio",
-    sub: "Draw the lesson's flower with a warm sunbeam and save your artwork",
-    ray: "Sunbeam",
-    guideOn: "Guide: on",
-    guideOff: "Guide: off",
-    undo: "Undo",
-    clear: "Clear",
-    download: "✦ Download light drawing",
-    flowers: [
-      "1. Edelweiss",
-      "2. Touch-Me-Not",
-      "3. Victoria Regia",
-      "4. Lotus",
-      "5. Sensitive Mimosa",
-      "6. Sunflower",
-      "7. Dandelion",
-      "8. Four O'Clock Flower",
-      "9. Snowdrop",
-      "10. Mirror Orchid"
-    ]
-  },
-  it: {
-    dir: "ltr",
-    back: "← Torna al corso",
-    title: "L’Ingegneria Segreta dei Fiori — Atelier Luminoso",
-    sub: "Disegna il fiore della lezione con un raggio di sole e salva la tua opera",
-    ray: "Raggio di sole",
-    guideOn: "Guida: sì",
-    guideOff: "Guida: no",
-    undo: "Annulla",
-    clear: "Cancella",
-    download: "✦ Scarica il disegno luminoso",
-    flowers: [
-      "1. Stella alpina",
-      "2. Non mi toccare",
-      "3. Victoria regia",
-      "4. Loto",
-      "5. Mimosa pudica",
-      "6. Girasole",
-      "7. Dente di leone",
-      "8. Bella di notte",
-      "9. Bucaneve",
-      "10. Ofride specchio"
-    ]
-  },
-  he: {
-    dir: "rtl",
-    back: "חזרה לקורס →",
-    title: "ההנדסה הסודית של הפרחים — סדנת ציור באור",
-    sub: "ציירו את פרח השיעור בקרן שמש חמה ושמרו את היצירה שלכם",
-    ray: "קרן שמש",
-    guideOn: "קווי מתאר: פעיל",
-    guideOff: "קווי מתאר: כבוי",
-    undo: "ביטול",
-    clear: "ניקוי",
-    download: "✦ הורדת ציור האור",
-    flowers: [
-      "1. אדלווייס",
-      "2. אל-תיגע-בי",
-      "3. ויקטוריה רגיה",
-      "4. לוטוס",
-      "5. מימוזה ביישנית",
-      "6. חמנייה",
-      "7. שן הארי",
-      "8. מלכת הלילה",
-      "9. פתית שלג",
-      "10. דבורנית הראי"
-    ]
-  }
+const UI = {
+  fr: { back: "← Cours", title: "Atelier Lumineux", guideOn: "Contour : ON", guideOff: "Contour : OFF", clear: "Effacer", save: "✦ Télécharger" },
+  ru: { back: "← К курсу", title: "Световая мастерская", guideOn: "Контур: ВКЛ", guideOff: "Контур: ВЫКЛ", clear: "Очистить", save: "✦ Скачать рисунок" },
+  en: { back: "← Course", title: "Sunlight Studio", guideOn: "Guide: ON", guideOff: "Guide: OFF", clear: "Clear", save: "✦ Save Artwork" },
+  it: { back: "← Corso", title: "Atelier Luminoso", guideOn: "Traccia: ON", guideOff: "Traccia: OFF", clear: "Cancella", save: "✦ Scarica" },
+  he: { back: "לקורס →", title: "סדנת אור", guideOn: "קו מנחה: פעיל", guideOff: "קו מנחה: כבוי", clear: "ניקוי", save: "✦ שמירת ציור" }
 };
 
-const PALETTES = [
-  { id: 1, c1: "#d9eaf5", c2: "#b4d2e7", dot: "#9ec4de" },
-  { id: 2, c1: "#d6eadc", c2: "#b2d4be", dot: "#96c2a6" },
-  { id: 3, c1: "#f3dcd9", c2: "#e1bab5", dot: "#d6a09a" },
-  { id: 4, c1: "#e3def2", c2: "#c7bee3", dot: "#b1a5d6" },
-  { id: 5, c1: "#f2dce6", c2: "#dfb8ca", dot: "#d29db6" },
-  { id: 6, c1: "#f6e5c3", c2: "#e7ca92", dot: "#dbb46b" },
-  { id: 7, c1: "#f8ebb8", c2: "#ebd382", dot: "#dfc05b" },
-  { id: 8, c1: "#d5ddf0", c2: "#b0bee0", dot: "#94a6d4" },
-  { id: 9, c1: "#d5ecef", c2: "#aed4da", dot: "#90c1c9" },
-  { id: 10, c1: "#eadec9", c2: "#d4c1a1", dot: "#bfa780" }
+const FLOWERS = [
+  { id: "edelweiss", c1: "#dff1fb", c2: "#8fc6ea", names: { fr: "1. L’Edelweiss", ru: "1. Эдельвейс", en: "1. Edelweiss", it: "1. Stella alpina", he: "1. אדלווייס" } },
+  { id: "impatiens", c1: "#e3f5e6", c2: "#8cc99a", names: { fr: "2. L’Impatiente", ru: "2. Недотрога", en: "2. Touch-me-not", it: "2. Balsamina", he: "2. אל-תיגע-בי" } },
+  { id: "victoria",  c1: "#fde6e8", c2: "#e59aa5", names: { fr: "3. Victoria regia", ru: "3. Виктория регия", en: "3. Victoria regia", it: "3. Victoria regia", he: "3. ויקטוריה רגיה" } },
+  { id: "lotus",     c1: "#efe8fb", c2: "#b49ee0", names: { fr: "4. Le Lotus", ru: "4. Лотос", en: "4. Lotus", it: "4. Loto", he: "4. לוטוס" } },
+  { id: "mimosa",    c1: "#fce9f3", c2: "#e6a3c6", names: { fr: "5. Mimosa pudique", ru: "5. Мимоза", en: "5. Sensitive Mimosa", it: "5. Mimosa pudica", he: "5. מימוזה ביישנית" } },
+  { id: "sunflower", c1: "#fff2cf", c2: "#eab44c", names: { fr: "6. Le Tournesol", ru: "6. Подсолнух", en: "6. Sunflower", it: "6. Girasole", he: "6. חמנייה" } },
+  { id: "dandelion", c1: "#fff6cc", c2: "#f0cc52", names: { fr: "7. Le Pissenlit", ru: "7. Одуванчик", en: "7. Dandelion", it: "7. Tarassaco", he: "7. שן הארי" } },
+  { id: "mirabilis", c1: "#dfe6fa", c2: "#859be0", names: { fr: "8. Belle-de-Nuit", ru: "8. Ночная красавица", en: "8. Four o'clock", it: "8. Bella di notte", he: "8. מלכת הלילה" } },
+  { id: "snowdrop",  c1: "#e1f7f5", c2: "#88cfc8", names: { fr: "9. Perce-neige", ru: "9. Подснежник", en: "9. Snowdrop", it: "9. Bucaneve", he: "9. פתית שלג" } },
+  { id: "ophrys",    c1: "#f6ede0", c2: "#cbb089", names: { fr: "10. Ophrys miroir", ru: "10. Офрис зеркальный", en: "10. Mirror Orchid", it: "10. Ofride specchio", he: "10. דבורנית הראי" } }
 ];
 
-let currentLang = "fr";
-let currentFlower = 0;
+const params = new URLSearchParams(location.search);
+let lang = UI[params.get("lang")] ? params.get("lang") : "fr";
+let currentIdx = Math.max(0, Math.min(9, (parseInt(params.get("flower"), 10) || 1) - 1));
 let showGuide = true;
-let strokes = [];
-let currentStroke = null;
-let isDrawing = false;
+let drawing = false;
+let lastPt = null;
 
 const bgCanvas = document.getElementById("bgCanvas");
 const drawCanvas = document.getElementById("drawCanvas");
@@ -400,385 +134,241 @@ const bgCtx = bgCanvas.getContext("2d");
 const drawCtx = drawCanvas.getContext("2d");
 const guideCtx = guideCanvas.getContext("2d");
 
-function resizeStage() {
-  const stage = document.getElementById("canvasStage");
-  const frame = document.getElementById("canvasFrame");
-  const w = stage.clientWidth - 8;
-  const h = stage.clientHeight - 8;
-  const size = Math.max(220, Math.min(w, h));
-  frame.style.width = size + "px";
-  frame.style.height = size + "px";
-}
-window.addEventListener("resize", resizeStage);
-
-function renderBackground() {
-  const p = PALETTES[currentFlower];
-  const g = bgCtx.createRadialGradient(600, 560, 80, 600, 600, 760);
-  g.addColorStop(0, p.c1);
-  g.addColorStop(1, p.c2);
+function renderBg() {
+  const f = FLOWERS[currentIdx];
+  const g = bgCtx.createRadialGradient(450, 380, 60, 450, 450, 640);
+  g.addColorStop(0, f.c1);
+  g.addColorStop(1, f.c2);
   bgCtx.fillStyle = g;
-  bgCtx.fillRect(0, 0, 1200, 1200);
+  bgCtx.fillRect(0, 0, 900, 900);
+  document.getElementById("stageBg").style.background = `radial-gradient(circle at center, ${f.c2}, #1c1b18 92%)`;
 }
 
 function renderGuide() {
-  guideCtx.clearRect(0, 0, 1200, 1200);
-  if (!showGuide) return;
+  guideCtx.clearRect(0, 0, 900, 900);
   guideCtx.save();
-  guideCtx.strokeStyle = "rgba(255, 252, 240, 0.72)";
+  guideCtx.strokeStyle = "rgba(255, 255, 255, 0.72)";
   guideCtx.lineWidth = 4;
   guideCtx.setLineDash([12, 12]);
   guideCtx.lineCap = "round";
   guideCtx.lineJoin = "round";
+  const id = FLOWERS[currentIdx].id;
 
-  const cx = 600, cy = 540;
-  guideCtx.beginPath();
-  if (currentFlower === 0) {
-    // 1. Edelweiss
-    guideCtx.moveTo(cx, cy + 70);
-    guideCtx.lineTo(cx, 960);
+  if (id === "edelweiss") {
+    guideCtx.beginPath(); guideCtx.moveTo(450, 430); guideCtx.lineTo(450, 800); guideCtx.stroke();
     for (let i = 0; i < 8; i++) {
       const a = (i * Math.PI) / 4;
-      const len = i % 2 === 0 ? 185 : 135;
-      guideCtx.moveTo(cx, cy);
-      guideCtx.quadraticCurveTo(
-        cx + Math.cos(a - 0.25) * len * 0.6,
-        cy + Math.sin(a - 0.25) * len * 0.6,
-        cx + Math.cos(a) * len,
-        cy + Math.sin(a) * len
-      );
-      guideCtx.quadraticCurveTo(
-        cx + Math.cos(a + 0.25) * len * 0.6,
-        cy + Math.sin(a + 0.25) * len * 0.6,
-        cx, cy
-      );
-    }
-  } else if (currentFlower === 1) {
-    // 2. Touch-Me-Not (Impatiens)
-    guideCtx.moveTo(540, 960);
-    guideCtx.quadraticCurveTo(530, 660, 590, 460);
-    // Leaves
-    guideCtx.moveTo(545, 760);
-    guideCtx.quadraticCurveTo(410, 710, 440, 640);
-    guideCtx.quadraticCurveTo(510, 670, 545, 760);
-    guideCtx.moveTo(558, 630);
-    guideCtx.quadraticCurveTo(690, 590, 670, 515);
-    guideCtx.quadraticCurveTo(600, 545, 558, 630);
-    // Blossom
-    guideCtx.moveTo(590, 460);
-    guideCtx.bezierCurveTo(530, 360, 650, 310, 690, 410);
-    guideCtx.bezierCurveTo(730, 490, 620, 520, 590, 460);
-    // Pod + flying seeds
-    guideCtx.moveTo(575, 480);
-    guideCtx.quadraticCurveTo(480, 420, 440, 340);
-    guideCtx.stroke();
-    guideCtx.setLineDash([]);
-    [[390, 290], [350, 350], [420, 250], [330, 290]].forEach(([sx, sy]) => {
+      const len = i % 2 === 0 ? 195 : 140;
       guideCtx.beginPath();
-      guideCtx.arc(sx, sy, 6, 0, Math.PI * 2);
+      guideCtx.moveTo(450, 380);
+      guideCtx.quadraticCurveTo(450 + Math.cos(a - 0.22) * len * 0.6, 380 + Math.sin(a - 0.22) * len * 0.6, 450 + Math.cos(a) * len, 380 + Math.sin(a) * len);
+      guideCtx.quadraticCurveTo(450 + Math.cos(a + 0.22) * len * 0.6, 380 + Math.sin(a + 0.22) * len * 0.6, 450, 380);
+      guideCtx.stroke();
+    }
+  } else if (id === "impatiens") {
+    // Tall slender stem, two serrated leaves, trumpet blossom & exploding seed pod
+    guideCtx.beginPath(); guideCtx.moveTo(430, 810); guideCtx.quadraticCurveTo(410, 560, 440, 320); guideCtx.stroke();
+    // Leaves
+    guideCtx.beginPath(); guideCtx.moveTo(422, 650); guideCtx.quadraticCurveTo(300, 610, 270, 540); guideCtx.quadraticCurveTo(350, 560, 422, 650); guideCtx.stroke();
+    guideCtx.beginPath(); guideCtx.moveTo(426, 560); guideCtx.quadraticCurveTo(550, 520, 585, 450); guideCtx.quadraticCurveTo(500, 470, 426, 560); guideCtx.stroke();
+    // Trumpet flower
+    guideCtx.beginPath();
+    guideCtx.moveTo(440, 320);
+    guideCtx.quadraticCurveTo(360, 250, 330, 180);
+    guideCtx.quadraticCurveTo(440, 210, 540, 175);
+    guideCtx.quadraticCurveTo(500, 260, 440, 320);
+    guideCtx.stroke();
+    // Bursting seed pod & flying seeds
+    guideCtx.beginPath(); guideCtx.moveTo(435, 390); guideCtx.quadraticCurveTo(510, 370, 565, 340); guideCtx.stroke();
+    [[610,290],[645,330],[625,380],[590,415]].forEach(([sx, sy]) => {
+      guideCtx.beginPath(); guideCtx.moveTo(565, 340); guideCtx.lineTo(sx, sy); guideCtx.stroke();
+      guideCtx.beginPath(); guideCtx.arc(sx, sy, 8, 0, Math.PI * 2); guideCtx.stroke();
+    });
+  } else if (id === "victoria") {
+    guideCtx.beginPath(); guideCtx.ellipse(450, 560, 280, 125, 0, 0, Math.PI * 2); guideCtx.stroke();
+    guideCtx.beginPath(); guideCtx.ellipse(450, 535, 280, 115, 0, 0, Math.PI); guideCtx.stroke();
+    for (let i = -3; i <= 3; i++) {
+      guideCtx.beginPath();
+      guideCtx.moveTo(450, 500);
+      guideCtx.quadraticCurveTo(450 + i * 48, 390, 450 + i * 32, 320 + Math.abs(i) * 14);
+      guideCtx.quadraticCurveTo(450 + i * 12, 410, 450, 500);
+      guideCtx.stroke();
+    }
+  } else if (id === "lotus") {
+    for (let i = -3; i <= 3; i++) {
+      const ang = -Math.PI / 2 + i * 0.34;
+      const tipX = 450 + Math.cos(ang) * 250;
+      const tipY = 580 + Math.sin(ang) * 260;
+      guideCtx.beginPath();
+      guideCtx.moveTo(450, 590);
+      guideCtx.quadraticCurveTo(450 + Math.cos(ang - 0.25) * 150, 580 + Math.sin(ang - 0.25) * 150, tipX, tipY);
+      guideCtx.quadraticCurveTo(450 + Math.cos(ang + 0.25) * 150, 580 + Math.sin(ang + 0.25) * 150, 450, 590);
+      guideCtx.stroke();
+    }
+    guideCtx.beginPath(); guideCtx.moveTo(220, 625); guideCtx.lineTo(680, 625); guideCtx.stroke();
+  } else if (id === "mimosa") {
+    guideCtx.beginPath(); guideCtx.moveTo(310, 770); guideCtx.quadraticCurveTo(410, 540, 520, 290); guideCtx.stroke();
+    for (let i = 0; i < 18; i++) {
+      const a = (i * Math.PI * 2) / 18;
+      guideCtx.beginPath(); guideCtx.moveTo(520, 290); guideCtx.lineTo(520 + Math.cos(a) * 115, 290 + Math.sin(a) * 115); guideCtx.stroke();
+    }
+    guideCtx.beginPath(); guideCtx.moveTo(415, 530); guideCtx.lineTo(640, 470); guideCtx.stroke();
+    for (let k = 1; k <= 5; k++) {
+      const bx = 415 + k * 38, by = 530 - k * 10;
+      guideCtx.beginPath(); guideCtx.ellipse(bx - 6, by - 22, 10, 20, -0.3, 0, Math.PI * 2); guideCtx.stroke();
+      guideCtx.beginPath(); guideCtx.ellipse(bx + 6, by + 22, 10, 20, -0.3, 0, Math.PI * 2); guideCtx.stroke();
+    }
+  } else if (id === "sunflower") {
+    guideCtx.beginPath(); guideCtx.moveTo(450, 470); guideCtx.lineTo(450, 810); guideCtx.stroke();
+    guideCtx.beginPath(); guideCtx.arc(450, 350, 82, 0, Math.PI * 2); guideCtx.stroke();
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI * 2) / 16;
+      guideCtx.beginPath();
+      guideCtx.moveTo(450 + Math.cos(a - 0.14) * 82, 350 + Math.sin(a - 0.14) * 82);
+      guideCtx.lineTo(450 + Math.cos(a) * 195, 350 + Math.sin(a) * 195);
+      guideCtx.lineTo(450 + Math.cos(a + 0.14) * 82, 350 + Math.sin(a + 0.14) * 82);
+      guideCtx.stroke();
+    }
+  } else if (id === "dandelion") {
+    guideCtx.beginPath(); guideCtx.moveTo(450, 440); guideCtx.lineTo(450, 810); guideCtx.stroke();
+    guideCtx.beginPath(); guideCtx.arc(450, 420, 26, 0, Math.PI * 2); guideCtx.stroke();
+    for (let i = -3; i <= 3; i++) {
+      const a = -Math.PI / 2 + i * 0.42;
+      const ex = 450 + Math.cos(a) * 185, ey = 420 + Math.sin(a) * 185;
+      guideCtx.beginPath(); guideCtx.moveTo(450 + Math.cos(a) * 26, 420 + Math.sin(a) * 26); guideCtx.lineTo(ex, ey); guideCtx.stroke();
+      guideCtx.beginPath(); guideCtx.arc(ex, ey, 34, a - 0.9, a + 0.9); guideCtx.stroke();
+    }
+  } else if (id === "mirabilis") {
+    guideCtx.beginPath(); guideCtx.moveTo(450, 560); guideCtx.lineTo(450, 810); guideCtx.stroke();
+    guideCtx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const r = i % 2 === 0 ? 210 : 88;
+      const px = 450 + Math.cos(a) * r, py = 380 + Math.sin(a) * r;
+      if (i === 0) guideCtx.moveTo(px, py); else guideCtx.lineTo(px, py);
+    }
+    guideCtx.closePath(); guideCtx.stroke();
+  } else if (id === "snowdrop") {
+    guideCtx.beginPath(); guideCtx.moveTo(350, 800); guideCtx.quadraticCurveTo(345, 330, 500, 310); guideCtx.quadraticCurveTo(545, 320, 545, 390); guideCtx.stroke();
+    guideCtx.beginPath(); guideCtx.moveTo(350, 800); guideCtx.quadraticCurveTo(280, 560, 305, 420); guideCtx.quadraticCurveTo(340, 560, 350, 800); guideCtx.stroke();
+    [[-55, 165], [0, 185], [55, 165]].forEach(([dx, dy]) => {
+      guideCtx.beginPath();
+      guideCtx.moveTo(545, 390);
+      guideCtx.quadraticCurveTo(545 + dx * 1.2, 390 + dy * 0.55, 545 + dx, 390 + dy);
+      guideCtx.quadraticCurveTo(545, 390 + dy * 0.7, 545, 390);
       guideCtx.stroke();
     });
-    guideCtx.restore();
-    return;
-  } else if (currentFlower === 2) {
-    // 3. Victoria regia
-    guideCtx.ellipse(600, 670, 310, 120, 0, 0, Math.PI * 2);
-    guideCtx.moveTo(290, 670);
-    guideCtx.lineTo(290, 610);
-    guideCtx.moveTo(910, 670);
-    guideCtx.lineTo(910, 610);
-    for (let i = -3; i <= 3; i++) {
-      guideCtx.moveTo(600, 580);
-      guideCtx.quadraticCurveTo(600 + i * 55, 430, 600 + i * 32, 390 + Math.abs(i) * 18);
-      guideCtx.quadraticCurveTo(600 + i * 15, 490, 600, 580);
-    }
-  } else if (currentFlower === 3) {
-    // 4. Lotus
-    guideCtx.moveTo(600, 740);
-    guideCtx.lineTo(600, 960);
-    for (let i = -3; i <= 3; i++) {
-      const spread = i * 62;
-      const topY = 360 + Math.abs(i) * 28;
-      guideCtx.moveTo(600, 720);
-      guideCtx.quadraticCurveTo(600 + spread * 1.35, 540, 600 + spread, topY);
-      guideCtx.quadraticCurveTo(600 + spread * 0.45, 540, 600, 720);
-    }
-  } else if (currentFlower === 4) {
-    // 5. Sensitive Mimosa
-    guideCtx.moveTo(560, 960);
-    guideCtx.quadraticCurveTo(560, 660, 610, 440);
-    for (let i = 0; i < 16; i++) {
-      const a = (i * Math.PI) / 8;
-      guideCtx.moveTo(620, 390);
-      guideCtx.lineTo(620 + Math.cos(a) * 115, 390 + Math.sin(a) * 115);
-    }
-    [580, 680, 780].forEach((y, idx) => {
-      const dir = idx % 2 === 0 ? -1 : 1;
-      guideCtx.moveTo(570, y);
-      guideCtx.lineTo(570 + dir * 180, y - 40);
-      for (let k = 1; k <= 4; k++) {
-        const lx = 570 + dir * k * 38;
-        const ly = y - k * 8;
-        guideCtx.moveTo(lx, ly);
-        guideCtx.lineTo(lx + dir * 10, ly - 26);
-        guideCtx.moveTo(lx, ly);
-        guideCtx.lineTo(lx + dir * 16, ly + 22);
-      }
+  } else if (id === "ophrys") {
+    guideCtx.beginPath(); guideCtx.moveTo(450, 610); guideCtx.lineTo(450, 810); guideCtx.stroke();
+    [[-Math.PI/2, 190], [-Math.PI/6, 175], [-5*Math.PI/6, 175]].forEach(([a, l]) => {
+      guideCtx.beginPath(); guideCtx.ellipse(450 + Math.cos(a)*l*0.55, 390 + Math.sin(a)*l*0.55, 32, l*0.5, a + Math.PI/2, 0, Math.PI*2); guideCtx.stroke();
     });
-  } else if (currentFlower === 5) {
-    // 6. Sunflower
-    guideCtx.moveTo(600, 640);
-    guideCtx.lineTo(600, 970);
-    guideCtx.arc(600, 490, 95, 0, Math.PI * 2);
-    for (let i = 0; i < 16; i++) {
-      const a = (i * Math.PI) / 8;
-      guideCtx.moveTo(600 + Math.cos(a) * 95, 490 + Math.sin(a) * 95);
-      guideCtx.quadraticCurveTo(
-        600 + Math.cos(a - 0.14) * 170,
-        490 + Math.sin(a - 0.14) * 170,
-        600 + Math.cos(a) * 215,
-        490 + Math.sin(a) * 215
-      );
-      guideCtx.quadraticCurveTo(
-        600 + Math.cos(a + 0.14) * 170,
-        490 + Math.sin(a + 0.14) * 170,
-        600 + Math.cos(a) * 95,
-        490 + Math.sin(a) * 95
-      );
-    }
-  } else if (currentFlower === 6) {
-    // 7. Dandelion
-    guideCtx.moveTo(600, 540);
-    guideCtx.lineTo(600, 960);
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6;
-      const ex = 600 + Math.cos(a) * 175;
-      const ey = 510 + Math.sin(a) * 175;
-      guideCtx.moveTo(600, 510);
-      guideCtx.lineTo(ex, ey);
-      guideCtx.moveTo(ex, ey);
-      guideCtx.lineTo(ex + Math.cos(a - 0.4) * 28, ey + Math.sin(a - 0.4) * 28);
-      guideCtx.moveTo(ex, ey);
-      guideCtx.lineTo(ex + Math.cos(a + 0.4) * 28, ey + Math.sin(a + 0.4) * 28);
-    }
-  } else if (currentFlower === 7) {
-    // 8. Four O'Clock Flower
-    guideCtx.moveTo(600, 660);
-    guideCtx.lineTo(600, 960);
-    for (let i = 0; i < 5; i++) {
-      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-      guideCtx.moveTo(600, 500);
-      guideCtx.quadraticCurveTo(
-        600 + Math.cos(a - 0.35) * 180,
-        500 + Math.sin(a - 0.35) * 180,
-        600 + Math.cos(a) * 210,
-        500 + Math.sin(a) * 210
-      );
-      guideCtx.quadraticCurveTo(
-        600 + Math.cos(a + 0.35) * 180,
-        500 + Math.sin(a + 0.35) * 180,
-        600, 500
-      );
-    }
-  } else if (currentFlower === 8) {
-    // 9. Snowdrop
-    guideCtx.moveTo(520, 940);
-    guideCtx.quadraticCurveTo(550, 420, 680, 470);
-    guideCtx.moveTo(520, 940);
-    guideCtx.quadraticCurveTo(450, 640, 475, 460);
-    guideCtx.quadraticCurveTo(515, 640, 520, 940);
-    [[-50, 140], [0, 165], [55, 130]].forEach(([dx, dy]) => {
-      guideCtx.moveTo(680, 470);
-      guideCtx.quadraticCurveTo(680 + dx * 1.3, 470 + dy * 0.6, 680 + dx, 470 + dy);
-      guideCtx.quadraticCurveTo(680 + dx * 0.4, 470 + dy * 0.7, 680, 470);
-    });
-  } else if (currentFlower === 9) {
-    // 10. Mirror Orchid
-    guideCtx.moveTo(600, 680);
-    guideCtx.lineTo(600, 960);
-    [-Math.PI / 2, -Math.PI / 6, -5 * Math.PI / 6].forEach(a => {
-      guideCtx.moveTo(600, 500);
-      guideCtx.quadraticCurveTo(
-        600 + Math.cos(a - 0.25) * 160,
-        500 + Math.sin(a - 0.25) * 160,
-        600 + Math.cos(a) * 200,
-        500 + Math.sin(a) * 200
-      );
-      guideCtx.quadraticCurveTo(
-        600 + Math.cos(a + 0.25) * 160,
-        500 + Math.sin(a + 0.25) * 160,
-        600, 500
-      );
-    });
-    guideCtx.moveTo(600, 500);
-    guideCtx.ellipse(600, 595, 68, 95, 0, 0, Math.PI * 2);
+    guideCtx.beginPath(); guideCtx.ellipse(450, 470, 92, 125, 0, 0, Math.PI * 2); guideCtx.stroke();
+    guideCtx.beginPath(); guideCtx.ellipse(450, 465, 46, 68, 0, 0, Math.PI * 2); guideCtx.stroke();
   }
-  guideCtx.stroke();
   guideCtx.restore();
 }
 
-function drawSunStroke(ctx, pts, size) {
-  if (!pts || pts.length === 0) return;
-  ctx.save();
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
+function drawSunStroke(x1, y1, x2, y2) {
+  const sz = parseInt(document.getElementById("brushSize").value, 10);
+  drawCtx.save();
+  drawCtx.lineCap = "round";
+  drawCtx.lineJoin = "round";
+  drawCtx.shadowColor = "rgba(255, 224, 130, 0.95)";
+  drawCtx.shadowBlur = sz * 1.6;
+  drawCtx.strokeStyle = "rgba(255, 244, 195, 0.85)";
+  drawCtx.lineWidth = sz;
+  drawCtx.beginPath(); drawCtx.moveTo(x1, y1); drawCtx.lineTo(x2, y2); drawCtx.stroke();
 
-  const drawPath = () => {
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    if (pts.length === 1) {
-      ctx.lineTo(pts[0].x + 0.1, pts[0].y + 0.1);
-    } else {
-      for (let i = 1; i < pts.length; i++) {
-        const midX = (pts[i - 1].x + pts[i].x) / 2;
-        const midY = (pts[i - 1].y + pts[i].y) / 2;
-        ctx.quadraticCurveTo(pts[i - 1].x, pts[i - 1].y, midX, midY);
-      }
-      ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
-    }
-  };
-
-  // Outer warm sun halo
-  ctx.shadowColor = "rgba(255, 223, 130, 0.92)";
-  ctx.shadowBlur = size * 2.8;
-  ctx.strokeStyle = "rgba(255, 232, 160, 0.55)";
-  ctx.lineWidth = size * 1.9;
-  drawPath();
-  ctx.stroke();
-
-  // Inner bright sunbeam core
-  ctx.shadowColor = "rgba(255, 248, 214, 0.98)";
-  ctx.shadowBlur = size * 1.2;
-  ctx.strokeStyle = "rgba(255, 253, 242, 0.96)";
-  ctx.lineWidth = size * 0.85;
-  drawPath();
-  ctx.stroke();
-
-  ctx.restore();
+  drawCtx.shadowBlur = sz * 0.6;
+  drawCtx.strokeStyle = "#ffffff";
+  drawCtx.lineWidth = Math.max(3, sz * 0.34);
+  drawCtx.beginPath(); drawCtx.moveTo(x1, y1); drawCtx.lineTo(x2, y2); drawCtx.stroke();
+  drawCtx.restore();
 }
 
-function redrawAllStrokes() {
-  drawCtx.clearRect(0, 0, 1200, 1200);
-  for (const s of strokes) {
-    drawSunStroke(drawCtx, s.pts, s.size);
-  }
-}
-
-function getCanvasPoint(e) {
-  const rect = drawCanvas.getBoundingClientRect();
+function getPos(e) {
+  const r = drawCanvas.getBoundingClientRect();
+  const t = e.touches ? e.touches[0] : e;
   return {
-    x: ((e.clientX - rect.left) / rect.width) * 1200,
-    y: ((e.clientY - rect.top) / rect.height) * 1200
+    x: ((t.clientX - r.left) / r.width) * 900,
+    y: ((t.clientY - r.top) / r.height) * 900
   };
 }
 
-drawCanvas.addEventListener("pointerdown", (e) => {
-  e.preventDefault();
-  drawCanvas.setPointerCapture(e.pointerId);
-  isDrawing = true;
-  const pt = getCanvasPoint(e);
-  currentStroke = { pts: [pt], size: Number(document.getElementById("sizeRange").value) * 1.5 };
-  strokes.push(currentStroke);
-  redrawAllStrokes();
+drawCanvas.addEventListener("pointerdown", e => {
+  drawing = true;
+  lastPt = getPos(e);
+  drawSunStroke(lastPt.x, lastPt.y, lastPt.x + 0.1, lastPt.y + 0.1);
 });
-
-drawCanvas.addEventListener("pointermove", (e) => {
-  if (!isDrawing || !currentStroke) return;
-  e.preventDefault();
-  currentStroke.pts.push(getCanvasPoint(e));
-  redrawAllStrokes();
+drawCanvas.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const pt = getPos(e);
+  drawSunStroke(lastPt.x, lastPt.y, pt.x, pt.y);
+  lastPt = pt;
 });
+window.addEventListener("pointerup", () => { drawing = false; });
 
-const endStroke = () => {
-  isDrawing = false;
-  currentStroke = null;
-};
-drawCanvas.addEventListener("pointerup", endStroke);
-drawCanvas.addEventListener("pointercancel", endStroke);
+function syncUI() {
+  const t = UI[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.getElementById("backBtn").textContent = t.back;
+  document.getElementById("titleLabel").textContent = t.title;
+  document.getElementById("guideBtn").textContent = showGuide ? t.guideOn : t.guideOff;
+  document.getElementById("clearBtn").textContent = t.clear;
+  document.getElementById("saveBtn").textContent = t.save;
 
-function buildFlowerPills() {
-  const strip = document.getElementById("flowersStrip");
+  document.querySelectorAll("#langBar button").forEach(b => {
+    b.classList.toggle("active", b.dataset.l === lang);
+  });
+
+  const strip = document.getElementById("flowerStrip");
   strip.innerHTML = "";
-  const names = I18N[currentLang].flowers;
-  PALETTES.forEach((p, idx) => {
+  FLOWERS.forEach((f, idx) => {
     const btn = document.createElement("button");
-    btn.className = "flower-pill" + (idx === currentFlower ? " active" : "");
-    btn.innerHTML = `<span class="dot" style="background:${p.dot}"></span><span>${names[idx]}</span>`;
+    btn.className = "f-pill" + (idx === currentIdx ? " active" : "");
+    btn.textContent = f.names[lang];
     btn.onclick = () => {
-      currentFlower = idx;
-      strokes = [];
-      redrawAllStrokes();
-      renderBackground();
+      currentIdx = idx;
+      drawCtx.clearRect(0, 0, 900, 900);
+      renderBg();
       renderGuide();
-      buildFlowerPills();
+      syncUI();
     };
     strip.appendChild(btn);
   });
 }
 
-function applyLang(lang) {
-  currentLang = lang;
-  const t = I18N[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = t.dir;
-  document.getElementById("backBtn").textContent = t.back;
-  document.getElementById("mainTitle").textContent = t.title;
-  document.getElementById("subTitle").textContent = t.sub;
-  document.getElementById("rayLabel").textContent = t.ray;
-  document.getElementById("guideBtn").textContent = showGuide ? t.guideOn : t.guideOff;
-  document.getElementById("undoBtn").textContent = t.undo;
-  document.getElementById("clearBtn").textContent = t.clear;
-  document.getElementById("downloadBtn").textContent = t.download;
-
-  document.querySelectorAll(".lang-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.lang === lang);
-  });
-  buildFlowerPills();
-}
-
-document.querySelectorAll(".lang-btn").forEach(btn => {
-  btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+document.querySelectorAll("#langBar button").forEach(b => {
+  b.onclick = () => { lang = b.dataset.l; syncUI(); };
 });
 
-document.getElementById("guideBtn").addEventListener("click", () => {
+document.getElementById("guideBtn").onclick = () => {
   showGuide = !showGuide;
-  document.getElementById("guideBtn").textContent = showGuide ? I18N[currentLang].guideOn : I18N[currentLang].guideOff;
-  renderGuide();
-});
+  guideCanvas.style.opacity = showGuide ? "1" : "0";
+  syncUI();
+};
 
-document.getElementById("undoBtn").addEventListener("click", () => {
-  strokes.pop();
-  redrawAllStrokes();
-});
+document.getElementById("clearBtn").onclick = () => {
+  drawCtx.clearRect(0, 0, 900, 900);
+};
 
-document.getElementById("clearBtn").addEventListener("click", () => {
-  strokes = [];
-  redrawAllStrokes();
-});
-
-document.getElementById("downloadBtn").addEventListener("click", () => {
+document.getElementById("saveBtn").onclick = () => {
   const out = document.createElement("canvas");
-  out.width = 1200;
-  out.height = 1200;
+  out.width = 900; out.height = 900;
   const octx = out.getContext("2d");
   octx.drawImage(bgCanvas, 0, 0);
   octx.drawImage(drawCanvas, 0, 0);
-  const link = document.createElement("a");
-  link.download = `secret-flora-light-${currentFlower + 1}.png`;
-  link.href = out.toDataURL("image/png");
-  link.click();
-});
+  const a = document.createElement("a");
+  a.download = `secret-flora-${FLOWERS[currentIdx].id}.png`;
+  a.href = out.toDataURL("image/png");
+  a.click();
+};
 
-// URL params support (?flower=1..10 & ?lang=fr|ru|en|it|he)
-const params = new URLSearchParams(window.location.search);
-const fParam = parseInt(params.get("flower"), 10);
-if (fParam >= 1 && fParam <= 10) currentFlower = fParam - 1;
-const lParam = params.get("lang");
-if (lParam && I18N[lParam]) currentLang = lParam;
-
-resizeStage();
-renderBackground();
+renderBg();
 renderGuide();
-applyLang(currentLang);
+syncUI();
 </script>
 </body>
 </html>
