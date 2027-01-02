@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Ingénierie Secrète des Fleurs • Марта Вахтина</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#fdfbf7,#efe6d5 85%);color:#2c2216;font-family:Georgia,serif;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(168,124,45,.3);padding-bottom:12px;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(168,124,45,.1);border:1px solid #a87c2d;color:#6e4f16;padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer;font-family:Georgia,serif;text-decoration:none;display:inline-block}
+.pill.on{background:#a87c2d;color:#fff;font-weight:bold}
+.crest{text-align:center;color:#9c7225;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+h1{text-align:center;color:#2c2216;font-weight:normal;font-size:28px;margin:4px 0 8px}
+.lead{text-align:center;max-width:680px;margin:0 auto 20px;color:#5c4b36;font-size:15px;line-height:1.65;font-style:italic}
+.splash{max-width:520px;margin:28px auto;text-align:center;background:rgba(255,253,249,.94);border:2px double #b58932;border-radius:24px;padding:32px 20px;box-shadow:0 14px 36px rgba(44,34,22,.08)}
+.fl-btn{background:radial-gradient(circle,#fff8e7,#f3dfb6);border:2.5px solid #b58932;border-radius:50%;width:140px;height:140px;font-size:64px;cursor:pointer;box-shadow:0 8px 24px rgba(156,114,37,.25);transition:transform .3s}
+.fl-btn:hover,.fl-btn:active{transform:scale(1.08) rotate(8deg)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 22px}
+@media(max-width:660px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tab{text-align:center;padding:10px 6px;border-radius:14px;border:1px solid rgba(168,124,45,.4);background:rgba(255,255,255,.65);color:#6e4f16;font-size:12.5px;cursor:pointer}
+.tab.act{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(255,253,249,.92);border:1px solid rgba(168,124,45,.35);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.card.live{border:2px solid #b58932;background:#fffdf8}
+.ep{font-size:11px;color:#9c7225;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:5px}
+.ctitle{font-size:16.5px;color:#2c2216;margin:0 0 8px;font-weight:bold}
+.cdesc{font-size:13px;color:#5c4b36;line-height:1.5;margin-bottom:10px}
+.btn{background:linear-gradient(135deg,#c99e48,#9c7225);color:#fff;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.box{background:rgba(255,253,249,.94);border:1px solid rgba(168,124,45,.4);border-radius:18px;padding:18px;margin-bottom:14px}
+.atelier-portal{max-width:880px;margin:34px auto 0;padding:28px 20px;text-align:center;background:rgba(255,253,249,.95);border:2px double #b58932;border-radius:22px;box-shadow:0 10px 28px rgba(44,34,22,.06)}
+.atelier-kicker{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#9c7225;margin-bottom:8px}
+.atelier-title{font-family:Georgia,serif;font-weight:normal;font-size:22px;color:#2c2216;margin:0 0 10px}
+.atelier-desc{font-size:14px;line-height:1.6;color:#5c4b36;max-width:540px;margin:0 auto 20px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var LANG='fr',TAB=0,SPLASH=true;
+var M_URL='https://song.'+'link/i/6850092823';
+var YT_URL='https://www.youtube.'+'com/@ingénierie-fleur';
+var UI={
+  fr:{
+    top:'L’INGÉNIERIE SECRÈTE DES FLEURS • МАРТА ВАХТИНА',
+    crest:'Animations Interactives • Fleurs (15) & Champignons (10)',
+    h1:'L’Ingénierie Secrète des Fleurs',
+    lead:'Créé pour tous les enfants curieux du monde. Découvrez en animation comment fonctionne chaque fleur et chaque champignon.',
+    tap:'Appuyer sur la fleur pour ouvrir les animations',
+    tabs:['🌸 Fleurs (15)','🍄 Champignons (10)','🎵 Audio (10)','🎬 Vidéo','📖 Programme'],
+    open:'✨ Lancer l’animation',
+    soon:'Bientôt disponible',
+    mHead:'Cycle Audio • Musique Instrumentale et Récits',
+    mSub:'Dix compositions musicales originales de Marta Vakhtina.',
+    mBtn:'🎵 Écouter (Apple Music / Яндекс) →',
+    vHead:'Leçons Vidéo • @ingénierie-fleur',
+    vSub:'Les cours parlés complets sont disponibles sur la chaîne YouTube officielle.',
+    vBtn:'🎬 Voir sur YouTube (@ingénierie-fleur) →',
+    aboutH:'L’Ingénierie Secrète des Fleurs & des Champignons',
+    aboutP:'Programme éducatif interactif international créé par la compositrice et pédagogue Marta Vakhtina pour tous les enfants curieux du monde.',
+    atKicker:'Atelier Lumineux • 10 Fleurs',
+    atTitle:'Dessine ta propre fleur avec un rayon de soleil',
+    atDesc:'Choisis l’une des dix fleurs du cours, trace sa silhouette lumineuse du bout du doigt et télécharge ton œuvre.',
+    atBtn:'✦ Ouvrir l’Atelier de Dessin Lumineux'
+  },
+  ru:{
+    top:'ТАЙНАЯ ИНЖЕНЕРИЯ ЦВЕТОВ • МАРТА ВАХТИНА',
+    crest:'Интерактивные анимации • Цветы (15) и Грибы (10)',
+    h1:'Тайная инженерия цветов',
+    lead:'Создано для всех любознательных детей мира. Открой в живой анимации, как устроен каждый цветок и каждый гриб.',
+    tap:'Нажмите на цветок, чтобы открыть анимацию',
+    tabs:['🌸 Цветы (15)','🍄 Грибы (10)','🎵 Аудиоцикл (10)','🎬 Видеоуроки','📖 О программе'],
+    open:'✨ Запустить анимацию',
+    soon:'Скоро откроется',
+    mHead:'Музыкально-познавательный цикл • Марта Вахтина',
+    mSub:'Десять авторских композиций Марты Вахтиной, исполненных на личном инструменте.',
+    mBtn:'🎵 Слушать (Apple Music / Яндекс) →',
+    vHead:'Видеоуроки • @ingénierie-fleur',
+    vSub:'Полные видеоуроки с объяснениями доступны на официальном YouTube-канале.',
+    vBtn:'🎬 Смотреть на YouTube (@ingénierie-fleur) →',
+    aboutH:'Тайная инженерия цветов и грибов',
+    aboutP:'Интерактивная образовательная программа, созданная композитором и педагогом Мартой Вахтиной для всех любознательных детей мира.',
+    atKicker:'Световая мастерская • 10 цветов',
+    atTitle:'Нарисуй свой цветок тёплым солнечным лучом',
+    atDesc:'Выбери любой из десяти цветков курса, обведи его сияющий силуэт и сохрани свою картину на память.',
+    atBtn:'✦ Открыть световую мастерскую цветов'
+  },
+  en:{
+    top:'THE SECRET ENGINEERING OF FLOWERS • MARTA VAKHTINA',
+    crest:'Interactive Animations • Flowers (15) & Mushrooms (10)',
+    h1:'The Secret Engineering of Flowers',
+    lead:'Created for all curious children around the world. Explore in animation how every flower and mushroom works.',
+    tap:'Tap the flower to open the animations',
+    tabs:['🌸 Flowers (15)','🍄 Mushrooms (10)','🎵 Audio (10)','🎬 Video Lessons','📖 Program'],
+    open:'✨ Launch animation',
+    soon:'Coming soon',
+    mHead:'Music & Educational Cycle • Marta Vakhtina',
+    mSub:'Ten original instrumental compositions by Marta Vakhtina.',
+    mBtn:'🎵 Listen (Apple Music / Yandex) →',
+    vHead:'Video Lessons • @ingénierie-fleur',
+    vSub:'Full narrated audio and video lessons are available on the official YouTube channel.',
+    vBtn:'🎬 Watch on YouTube (@ingénierie-fleur) →',
+    aboutH:'The Secret Engineering of Flowers and Mushrooms',
+    aboutP:'International interactive educational program created by composer and educator Marta Vakhtina for curious children worldwide.',
+    atKicker:'Sunlight Studio • 10 Flowers',
+    atTitle:'Draw your own flower with a warm sunbeam',
+    atDesc:'Choose any of the ten flowers from the course, trace its glowing silhouette, and save your artwork.',
+    atBtn:'✦ Open the Sunlight Drawing Studio'
+  },
+  it:{
+    top:'L’INGEGNERIA SEGRETA DEI FIORI • MARTA VAKHTINA',
+    crest:'Animazioni Interattive • Fiori (15) e Funghi (10)',
+    h1:'L’Ingegneria Segreta dei Fiori',
+    lead:'Creato per tutti i bambini curiosi del mondo. Scopri in animazione come funziona ogni fiore e ogni fungo.',
+    tap:'Tocca il fiore per aprire le animazioni',
+    tabs:['🌸 Fiori (15)','🍄 Funghi (10)','🎵 Audio (10)','🎬 Lezioni Video','📖 Programma'],
+    open:'✨ Avvia animazione',
+    soon:'Prossimamente',
+    mHead:'Ciclo Musicale ed Educativo • Marta Vakhtina',
+    mSub:'Originali composizioni strumentali di Marta Vakhtina.',
+    mBtn:'🎵 Ascolta (Apple Music / Yandex) →',
+    vHead:'Lezioni Video • @ingénierie-fleur',
+    vSub:'Le lezioni parlate complete sono sul canale YouTube ufficiale.',
+    vBtn:'🎬 Guarda su YouTube (@ingénierie-fleur) →',
+    aboutH:'L’Ingegneria Segreta dei Fiori e dei Funghi',
+    aboutP:'Programma educativo interattivo internazionale ideato dalla compositrice e pedagoga Marta Vakhtina per tutti i bambini curiosi del mondo.',
+    atKicker:'Atelier Luminoso • 10 Fiori',
+    atTitle:'Disegna il tuo fiore con un raggio di sole',
+    atDesc:'Scegli uno dei dieci fiori del corso, traccia la sua sagoma luminosa con un dito e scarica la tua opera.',
+    atBtn:'✦ Apri l’Atelier di Disegno Luminoso'
+  },
+  he:{
+    top:'ההנדסה הסודית של הפרחים • מרתה וכטינה',
+    crest:'אנימציות אינטראקטיביות • פרחים (15) ופטריות (10)',
+    h1:'ההנדסה הסודית של הפרחים',
+    lead:'נוצר עבור כל הילדים הסקרנים בעולם. גלו באנימציה כיצד פועל כל פרח וכל פטרייה.',
+    tap:'לחצו על הפרח לפתיחת האנימציות',
+    tabs:['🌸 פרחים (15)','🍄 פטריות (10)','🎵 שמע (10)','🎬 שיעורי וידאו','📖 התוכנית'],
+    open:'✨ הפעל אנימציה',
+    soon:'בקרוב',
+    mHead:'סדרה מוזיקלית וחינוכית • מרתה וכטינה',
+    mSub:'עשר יצירות אינסטרומנטליות מקוריות מאת מרתה וכטינה.',
+    mBtn:'🎵 האזנה (Apple Music / Яндекс) →',
+    vHead:'שיעורי וידאו • @ingénierie-fleur',
+    vSub:'השיעורים המלאים זמינים בערוץ היוטיוב הרשמי.',
+    vBtn:'🎬 צפו ב-YouTube (@ingénierie-fleur) →',
+    aboutH:'ההנדסה הסודית של הפרחים והפטריות',
+    aboutP:'תוכנית חינוכית אינטראקטיבית בינלאומית שנוצרה על ידי המלחינה והמחנכת מרתה וכטינה עבור כל הילדים הסקרנים בעולם.',
+    atKicker:'סדנת אור • 10 פרחים',
+    atTitle:'ציירו את הפרח שלכם בקרן שמש חמה',
+    atDesc:'בחרו אחד מעשרת הפרחים של הקורס, ציירו את קווי האור שלו ושמרו את היצירה שלכם.',
+    atBtn:'✦ פתיחת סדנת הציור באור'
+  }
+};
+
+var FLOWERS=[
+  {n:1,live:true,url:'slipper.html',ru:'1. Венерин башмачок и хитрые ловушки природы',fr:'1. Le Sabot de Vénus et les pièges ingénieux',en:'1. Lady’s Slipper Orchid and Nature’s Clever Traps',h:'Cypripedium, Paphiopedilum, Phragmipedium'},
+  {n:2,ru:'2. Литопс — живой камень пустыни с прозрачным окном',fr:'2. Le Lithops — pierre vivante à fenêtre transparente',en:'2. Lithops — Living Desert Stone with a Clear Window',h:'Lithops, Conophytum, Fenestraria'},
+  {n:3,ru:'3. Арктические и альпийские подушки-теплицы',fr:'3. Les coussins-serres de l’Arctique et des Alpes',en:'3. Arctic and Alpine Greenhouse Cushions',h:'Silene acaulis, Saxifraga, Azorella'},
+  {n:4,ru:'4. Цистерны с водой и восковые доспехи',fr:'4. Citernes à eau et armures de cire',en:'4. Water Cisterns and Wax Armor',h:'Sempervivum, Sedum, Lewisia, Euphorbia'},
+  {n:5,ru:'5. Космические скафандры высокогорья',fr:'5. Scaphandres spatiaux de haute montagne',en:'5. High-Altitude Space Suits',h:'Leontopodium, Antennaria, Saussurea'},
+  {n:6,ru:'6. Тайная химия небесного цвета',fr:'6. La chimie secrète du bleu céleste',en:'6. The Secret Chemistry of Sky Blue',h:'Globularia, Gentiana, Myosotis, Omphalodes, Ceratostigma, Campanula, Platycodon, Veronica, Vinca, Hepatica'},
+  {n:7,ru:'7. Дочери ветров и лепестки-обманки',fr:'7. Filles du vent et pétales trompeurs',en:'7. Daughters of the Wind and Decoy Petals',h:'Anemone, Pulsatilla, Adonis, Ranunculus, Trollius, Helleborus, Caltha, Callianthemum'},
+  {n:8,ru:'8. Капсулы с эфирным маслом и ароматными щитами',fr:'8. Capsules d’huiles essentielles et boucliers parfumés',en:'8. Essential Oil Capsules and Fragrant Shields',h:'Thymus, Lavandula, Nepeta, Teucrium, Ajuga, Dracocephalum'},
+  {n:9,ru:'9. Солнечные антенны и «пуговки» из сотен цветов',fr:'9. Antennes Solaires et Boutons de Centaines de Fleurs',en:'9. Solar Antennas and Buttons of Hundreds of Flowers',h:'Tanacetum, Aster, Achillea, Anthemis, Doronicum, Erigeron, Leucanthemum, Matricaria, Senecio, Solidago, Carlina, Centaurea, Chrysanthemum'},
+  {n:10,ru:'10. Ковры, удерживающие горы',fr:'10. Les Tapis qui retiennent les montagnes',en:'10. Carpets That Hold the Mountains',h:'Phlox, Heuchera, Armeria, Bergenia, Epimedium, Hosta, Lysimachia, Waldsteinia, Geum, Potentilla, Dryas'},
+  {n:11,ru:'11. Мастера весенних первоцветов и тенистых лесов',fr:'11. Maîtres des primevères et des forêts ombragées',en:'11. Masters of Spring Primroses and Shady Woods',h:'Primula, Convallaria, Cortusa, Soldanella, Liatris, Lychnis, Viscaria'},
+  {n:12,ru:'12. Живые барометры и ночные цветы',fr:'12. Baromètres vivants et fleurs nocturnes',en:'12. Living Barometers and Night Flowers',h:'Papaver, Oenothera, Geranium, Helianthemum, Onosma, Allium, Iris, Sisyrinchium'},
+  {n:13,ru:'13. Древние папоротники: растения без цветов',fr:'13. Fougères anciennes: Plantes sans Fleurs',en:'13. Ancient Ferns: Plants Without Flowers',h:'Phyllitis, Asplenium, Ceterach'},
+  {n:14,ru:'14. Карликовые деревья и горные кустарники',fr:'14. Arbres nains et arbustes de montagne',en:'14. Dwarf Trees and Mountain Shrubs',h:'Daphne, Rhododendron, Berberis, Cotoneaster, Salix, Calluna, Erica, Andromeda'},
+  {n:15,ru:'15. Редкие загадки природы и синтез энергии',fr:'15. Énigmes Rares de la Nature et Synthèse des lois',en:'15. Rare Enigmas of Nature and Synthesis of Laws',h:'Hacquetia, Chrysosplenium, Hutchinsia'}
+];
+
+var MUSHROOMS=[
+  {n:1,live:true,url:'mushroom1.html',ru:'1. Мицелий — Подземный интернет леса',fr:'1. Le Mycélium — L’Internet souterrain de la forêt',en:'1. Mycelium — The Underground Internet of the Forest'},
+  {n:2,ru:'2. Пилобол — Грибная водяная пушка',fr:'2. Pilobolus — Le canon à eau fongique',en:'2. Pilobolus — The Fungal Water Cannon'},
+  {n:3,ru:'3. Мицена — Ночные лесные фонарики',fr:'3. Mycena — Les lanternes nocturnes de la forêt',en:'3. Mycena — Nocturnal Forest Lanterns'},
+  {n:4,ru:'4. Трюфель — Подземный парфюмер',fr:'4. La Truffe — Le parfumeur souterrain',en:'4. Truffle — The Underground Perfumer'},
+  {n:5,ru:'5. Дождевик — Дымовая шашка со спорами',fr:'5. La Vesse-de-loup — Le nuage de spores',en:'5. Puffball — The Spore Smoke Cloud'},
+  {n:6,ru:'6. Весёлка — Чемпион скорости роста',fr:'6. Le Phallus impudicus — Champion de vitesse',en:'6. Stinkhorn — Champion of Growth Speed'},
+  {n:7,ru:'7. Лишайник — Союз грибов и воды',fr:'7. Le Lichen — L’alliance du champignon et de l’algue',en:'7. Lichen — Alliance of Fungi and Algae'},
+  {n:8,ru:'8. Мухомор — Живой светофор и аптека леса',fr:'8. L’Amanite — Le signal vif de la forêt',en:'8. Amanita — The Forest Signal and Pharmacy'},
+  {n:9,ru:'9. Трутовик — Архитектор и разведчик деревьев',fr:'9. Le Polypore — Architecte des arbres',en:'9. Bracket Fungus — Tree Architect'},
+  {n:10,ru:'10. Кордицепс — Невидимый дирижёр природы',fr:'10. Le Cordyceps — Invisible chef-powa orchestrateur',en:'10. Cordyceps — Invisible Conductor of Nature'}
+];
+
+var AUDIO_SERIES=[
+  {n:1,ru:'1. Эдельвейс — Зимний пуховик в горах',fr:'1. L’Edelweiss — La doudoune d’hiver des montagnes',en:'1. Edelweiss — Winter Down Jacket in the Mountains'},
+  {n:2,ru:'2. Недотрога — Лесной артиллерист',fr:'2. L’Impatiente — L’artilleur de la forêt',en:'2. Touch-Me-Not — Forest Artillery'},
+  {n:3,ru:'3. Кувшинка Виктория — Цветок с собственным камином',fr:'3. Victoria regia — La fleur avec sa propre cheminée',en:'3. Victoria Water Lily — Flower with Its Own Fireplace'},
+  {n:4,ru:'4. Цветок и лист Лотоса — Секрет безупречной чистоты',fr:'4. Le Lotus — Le secret d’une pureté parfaite',en:'4. Lotus Flower and Leaf — Secret of Flawless Purity'},
+  {n:5,ru:'5. Мимоза стыдливая — Цветок, который умеет прятаться',fr:'5. Le Mimosa pudique — La fleur qui sait se cacher',en:'5. Sensitive Mimosa — The Flower That Knows How to Hide'},
+  {n:6,ru:'6. Подсолнух — Живой компас, идущий за солнцем',fr:'6. Le Tournesol — La boussole vivante qui suit le soleil',en:'6. Sunflower — Living Compass Following the Sun'},
+  {n:7,live:true,ru:'7. Одуванчик — Парашют с невидимым крылом',fr:'7. Le Pissenlit — Le parachute à l’aile invisible',en:'7. Dandelion — Parachute with an Invisible Wing'},
+  {n:8,ru:'8. Ночная красавица — Цветок, просыпающийся на закате',fr:'8. La Belle-de-Nuit — La fleur qui s’éveille au coucher du soleil',en:'8. Four O’Clock Flower — Awakening at Sunset'},
+  {n:9,ru:'9. Подснежник — Цветок с собственной теплой печкой',fr:'9. Le Perce-neige — La fleur avec son propre poêle chaud',en:'9. Snowdrop — Flower with Its Own Warm Stove'},
+  {n:10,ru:'10. Орхидея-зеркало — Цветок, который притворяется пчелой',fr:'10. L’Ophrys miroir — La fleur qui se déguise en abeille',en:'10. Mirror Orchid — Flower Disguised as a Bee'}
+];
+
+function el(t,c,h,s){
+  var e=document.createElement(t);
+  if(c)e.className=c;
+  if(h!==undefined)e.textContent=h;
+  if(s)e.style.cssText=s;
+  return e;
+}
+
+function buildAtelierCard(U){
+  var box=el('section','atelier-portal');
+  box.dir=(LANG==='he'?'rtl':'ltr');
+  box.appendChild(el('div','atelier-kicker',U.atKicker));
+  box.appendChild(el('h3','atelier-title',U.atTitle));
+  box.appendChild(el('p','atelier-desc',U.atDesc));
+  var link=el('a','btn',U.atBtn,'padding:12px 24px;font-size:14px;');
+  link.href='atelier.html?lang='+LANG;
+  box.appendChild(link);
+  return box;
+}
+
+function render(){
+  var app=document.getElementById('app');
+  var U=UI[LANG];
+  app.textContent='';
+  document.documentElement.lang=LANG;
+  document.body.dir=(LANG==='he'?'rtl':'ltr');
+
+  var top=el('div','top');
+  var brand=el('span','',U.top,'font-size:11.5px;color:#9c7225;letter-spacing:1.2px;font-weight:bold;cursor:pointer');
+  brand.onclick=function(){SPLASH=true;render();};
+  top.appendChild(brand);
+
+  var sw=el('div','','','display:flex;gap:5px;flex-wrap:wrap');
+  [['fr','FR'],['ru','RU'],['en','EN'],['it','IT'],['he','HE']].forEach(function(x){
+    var b=el('button','pill'+(LANG===x[0]?' on':''),x[1]);
+    b.onclick=function(){LANG=x[0];render();};
+    sw.appendChild(b);
+  });
+  top.appendChild(sw);
+  app.appendChild(top);
+
+  if(SPLASH){
+    var sp=el('div','splash');
+    sp.appendChild(el('div','crest',U.crest));
+    sp.appendChild(el('h1','',U.h1));
+    sp.appendChild(el('p','lead',U.lead));
+    var fb=el('button','fl-btn','🌸');
+    fb.title=U.tap;
+    fb.onclick=function(){SPLASH=false;render();};
+    sp.appendChild(fb);
+    sp.appendChild(el('div','','✨ '+U.tap,'color:#9c7225;font-size:13.5px;font-weight:bold;margin-top:12px'));
+    app.appendChild(sp);
+    app.appendChild(buildAtelierCard(U));
+    return;
+  }
+
+  app.appendChild(el('div','crest',U.crest));
+  app.appendChild(el('h1','',U.h1));
+  app.appendChild(el('p','lead',U.lead));
+
+  var tabs=el('div','tabs');
+  U.tabs.forEach(function(t,i){
+    var tb=el('div','tab'+(TAB===i?' act':''),t);
+    tb.onclick=function(){TAB=i;render();};
+    tabs.appendChild(tb);
+  });
+  app.appendChild(tabs);
+
+  if(TAB===0||TAB===1){
+    var list=(TAB===0?FLOWERS:MUSHROOMS);
+    var gr=el('div','grid');
+    list.forEach(function(ep){
+      var cd=el('div','card'+(ep.live?' live':''));
+      var tp=el('div');
+      tp.appendChild(el('div','ep',(TAB===0?'🌸 Урок ':'🍄 Урок ')+ep.n));
+      tp.appendChild(el('div','ctitle',ep[LANG]||ep.ru));
+      if(ep.h)tp.appendChild(el('div','cdesc',ep.h));
+      cd.appendChild(tp);
+      if(ep.url){
+        var a=el('a','btn',U.open);
+        a.href=ep.url;
+        cd.appendChild(a);
+      } else {
+        cd.appendChild(el('span','pill',U.soon,'text-align:center;opacity:.7;cursor:default'));
+      }
+      gr.appendChild(cd);
+    });
+    app.appendChild(gr);
+  } else if(TAB===2){
+    var bx=el('div','box');
+    bx.appendChild(el('h2','',U.mHead,'color:#2c2216;font-weight:normal;margin-top:0'));
+    bx.appendChild(el('p','',U.mSub,'color:#5c4b36;font-size:14.5px;line-height:1.6'));
+    var gr=el('div','grid');
+    gr.style.marginTop='12px';
+    AUDIO_SERIES.forEach(function(item){
+      var cd=el('div','card'+(item.live?' live':''));
+      var tp=el('div');
+      tp.appendChild(el('div','ep','Аудиовыпуск • № '+item.n));
+      tp.appendChild(el('div','ctitle',item[LANG]||item.ru));
+      cd.appendChild(tp);
+      if(item.live){
+        var a=el('a','btn',U.mBtn);
+        a.href=M_URL;
+        a.target='_blank';
+        cd.appendChild(a);
+      } else {
+        cd.appendChild(el('span','pill',U.soon,'text-align:center;opacity:.7;cursor:default'));
+      }
+      gr.appendChild(cd);
+    });
+    bx.appendChild(gr);
+    app.appendChild(bx);
+  } else if(TAB===3){
+    var bx=el('div','box');
+    bx.appendChild(el('h2','',U.vHead,'color:#2c2216;font-weight:normal;margin-top:0'));
+    bx.appendChild(el('p','',U.vSub,'color:#5c4b36;font-size:14.5px;line-height:1.6'));
+    var it=el('div','card live');
+    it.style.marginTop='12px';
+    it.appendChild(el('div','ctitle','L’Ingénierie Secrète des Fleurs • @ingénierie-fleur'));
+    var a=el('a','btn',U.vBtn);
+    a.href=YT_URL;
+    a.target='_blank';
+    it.appendChild(a);
+    bx.appendChild(it);
+    app.appendChild(bx);
+  } else {
+    var bx=el('div','box');
+    bx.appendChild(el('h2','',U.aboutH,'color:#2c2216;font-weight:normal;margin-top:0'));
+    bx.appendChild(el('p','',U.aboutP,'color:#2c2216;font-size:15.5px;line-height:1.7'));
+    bx.appendChild(el('div','','© Марта Вахтина • L’Ingénierie Secrète des Fleurs • 2026','margin-top:16px;font-size:12.5px;color:#9c7225'));
+    app.appendChild(bx);
+  }
+
+  app.appendChild(buildAtelierCard(U));
+}
+render();
+</script>
+</body>
+</html>
