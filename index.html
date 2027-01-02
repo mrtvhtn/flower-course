@@ -110,6 +110,78 @@ var it=el('div','card live','');it.style.marginTop='12px';it.appendChild(el('div
 }else{
 var bx=el('div','box');bx.appendChild(el('h2','',U.aboutH,'color:#2c2216;font-weight:normal;margin-top:0'));bx.appendChild(el('p','',U.aboutP,'color:#2c2216;font-size:15.5px;line-height:1.7'));bx.appendChild(el('div','','© Marta Vakhtina • L’Ingénierie Secrète des Fleurs • 2026','margin-top:16px;font-size:12.5px;color:#9c7225'));app.appendChild(bx);
 }}render();
+  <section id="light-atelier-portal" style="max-width: 760px; margin: 56px auto 72px; padding: 36px 24px; text-align: center; background: #fdfdfb; border: 1px solid rgba(28, 27, 24, 0.12); border-radius: 24px;">
+  <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a766c; margin-bottom: 10px;" id="atelierKicker">
+    Atelier Lumineux • 10 Fleurs
+  </div>
+  <h3 style="font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 24px; color: #1c1b18; margin: 0 0 10px;" id="atelierHeading">
+    Dessine ta propre fleur avec un rayon de soleil
+  </h3>
+  <p style="font-size: 14.5px; line-height: 1.6; color: #5f5c53; max-width: 520px; margin: 0 auto 24px;" id="atelierDesc">
+    Choisis l’une des dix fleurs du cours, trace sa silhouette lumineuse du bout du doigt et télécharge ton œuvre.
+  </p>
+  <a id="atelierLink" href="atelier.html?lang=fr" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 999px; background: #1c1b18; color: #fdfdfb; text-decoration: none; font-size: 14.5px; letter-spacing: 0.02em; transition: opacity 0.2s ease;">
+    ✦ Ouvrir l’Atelier de Dessin Lumineux
+  </a>
+</section>
+
+<script>
+(function() {
+  const copy = {
+    fr: {
+      kicker: "Atelier Lumineux • 10 Fleurs",
+      heading: "Dessine ta propre fleur avec un rayon de soleil",
+      desc: "Choisis l’une des dix fleurs du cours, trace sa silhouette lumineuse du bout du doigt et télécharge ton œuvre.",
+      btn: "✦ Ouvrir l’Atelier de Dessin Lumineux"
+    },
+    ru: {
+      kicker: "Световая мастерская • 10 цветов",
+      heading: "Нарисуй свой цветок тёплым солнечным лучом",
+      desc: "Выбери любой из десяти цветков курса, обведи его сияющий силуэт и сохрани свою картину на память.",
+      btn: "✦ Открыть световую мастерскую цветов"
+    },
+    en: {
+      kicker: "Sunlight Studio • 10 Flowers",
+      heading: "Draw your own flower with a warm sunbeam",
+      desc: "Choose any of the ten flowers from the course, trace its glowing silhouette, and save your artwork.",
+      btn: "✦ Open the Sunlight Drawing Studio"
+    },
+    it: {
+      kicker: "Atelier Luminoso • 10 Fiori",
+      heading: "Disegna il tuo fiore con un raggio di sole",
+      desc: "Scegli uno dei dieci fiori del corso, traccia la sua sagoma luminosa con un dito e scarica la tua opera.",
+      btn: "✦ Apri l’Atelier di Disegno Luminoso"
+    },
+    he: {
+      kicker: "סדנת אור • 10 פרחים",
+      heading: "ציירו את הפרח שלכם בקרן שמש חמה",
+      desc: "בחרו אחד מעשרת הפרחים של הקורס, ציירו את קווי האור שלו ושמרו את היצירה שלכם.",
+      btn: "✦ פתיחת סדנת הציור באור"
+    }
+  };
+
+  function syncAtelierCard(lang) {
+    const l = copy[lang] ? lang : "fr";
+    const t = copy[l];
+    const box = document.getElementById("light-atelier-portal");
+    if (!box) return;
+    box.dir = l === "he" ? "rtl" : "ltr";
+    document.getElementById("atelierKicker").textContent = t.kicker;
+    document.getElementById("atelierHeading").textContent = t.heading;
+    document.getElementById("atelierDesc").textContent = t.desc;
+    const link = document.getElementById("atelierLink");
+    link.textContent = t.btn;
+    link.href = "atelier.html?lang=" + l;
+  }
+
+  const initialLang = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+  syncAtelierCard(initialLang);
+
+  new MutationObserver(() => {
+    const current = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+    syncAtelierCard(current);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
 </script>
 </body>
 </html>
